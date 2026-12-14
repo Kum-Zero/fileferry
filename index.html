@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FileFerry — upload, copy and manage files on file hosts</title>
+<meta name="description" content="FileFerry: a two-pane desktop file manager for Keep2Share, FileBoom and Florenfile. Upload from your PC, transfer by link, clone between servers. Windows and Linux.">
+<link rel="icon" href="icon.png">
+<style>
+  :root {
+    --bg: #061b1c; --panel: #0f2f32; --panel2: #0b2528; --line: #1d4447;
+    --text: #e4ecec; --muted: #8aa5a6; --accent: #3fd6c8; --button: #055f59; --button-hover: #08786f;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  a { color: var(--accent); }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+  header { display: flex; justify-content: flex-end; padding: 14px 0; }
+  .langs button {
+    background: none; border: 1px solid var(--line); color: var(--muted); border-radius: 6px;
+    padding: 4px 10px; margin-left: 6px; cursor: pointer; font: inherit; font-size: 14px;
+  }
+  .langs button.on { color: var(--text); border-color: var(--accent); }
+  .hero { display: flex; gap: 32px; align-items: center; padding: 28px 0 40px; }
+  .hero img { width: 128px; height: 128px; flex: none; }
+  h1 { font-size: 44px; margin: 0 0 4px; letter-spacing: .5px; }
+  .tagline { color: var(--muted); font-size: 19px; margin: 0 0 22px; }
+  .dl { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn {
+    display: inline-block; background: var(--button); color: #fff; text-decoration: none;
+    padding: 12px 20px; border-radius: 8px; font-weight: 600; border: 1px solid #05a79a;
+  }
+  .btn:hover { background: var(--button-hover); }
+  .btn small { display: block; font-weight: 400; opacity: .8; font-size: 13px; }
+  .ver { color: var(--muted); font-size: 14px; margin-top: 12px; }
+  h2 { font-size: 26px; margin: 0 0 16px; }
+  section { padding: 30px 0; border-top: 1px solid var(--line); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; }
+  .card h3 { margin: 0 0 6px; font-size: 18px; color: var(--accent); }
+  .card p { margin: 0; color: var(--text); }
+  .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+  .plan { background: var(--panel2); border: 1px solid var(--line); border-radius: 10px; padding: 20px 22px; }
+  .plan.pro { border-color: #05a79a; background: var(--panel); }
+  .plan h3 { margin: 0; font-size: 22px; }
+  .price { font-size: 30px; font-weight: 700; margin: 6px 0 2px; color: var(--accent); }
+  .price-note { color: var(--muted); font-size: 14px; margin-bottom: 12px; }
+  .plan ul { margin: 0; padding-left: 20px; }
+  .plan li { margin: 4px 0; }
+  .buy { margin-top: 18px; color: var(--muted); }
+  ol li { margin: 6px 0; }
+  footer { border-top: 1px solid var(--line); padding: 22px 0 40px; color: var(--muted); font-size: 14px; }
+  @media (max-width: 640px) { .hero { flex-direction: column; text-align: center; } .dl { justify-content: center; } h1 { font-size: 36px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><div class="langs" id="langs"></div></header>
+
+  <div class="hero">
+    <img src="icon.png" alt="FileFerry">
+    <div>
+      <h1>FileFerry</h1>
+      <p class="tagline" data-t="tagline"></p>
+      <div class="dl">
+        <a class="btn" id="dl-win" href="https://github.com/Kum-Zero/fileferry/releases/latest"><span data-t="dl_win"></span><small data-t="dl_win_note"></small></a>
+        <a class="btn" id="dl-linux" href="https://github.com/Kum-Zero/fileferry/releases/latest"><span data-t="dl_linux"></span><small data-t="dl_linux_note"></small></a>
+      </div>
+      <div class="ver" id="ver"><a href="https://github.com/Kum-Zero/fileferry/releases" data-t="all_releases"></a></div>
+    </div>
+  </div>
+
+  <section>
+    <h2 data-t="features_title"></h2>
+    <div class="grid">
+      <div class="card"><h3 data-t="f1_t"></h3><p data-t="f1"></p></div>
+      <div class="card"><h3 data-t="f2_t"></h3><p data-t="f2"></p></div>
+      <div class="card"><h3 data-t="f3_t"></h3><p data-t="f3"></p></div>
+      <div class="card"><h3 data-t="f4_t"></h3><p data-t="f4"></p></div>
+      <div class="card"><h3 data-t="f5_t"></h3><p data-t="f5"></p></div>
+      <div class="card"><h3 data-t="f6_t"></h3><p data-t="f6"></p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-t="plans_title"></h2>
+    <div class="plans">
+      <div class="plan">
+        <h3>Free</h3>
+        <div class="price" data-t="free_price"></div>
+        <div class="price-note" data-t="free_note"></div>
+        <ul data-list="free_list"></ul>
+      </div>
+      <div class="plan pro">
+        <h3>Premium</h3>
+        <div class="price">10 USDT</div>
+        <div class="price-note" data-t="pro_note"></div>
+        <ul data-list="pro_list"></ul>
+      </div>
+    </div>
+    <p class="buy" data-t="buy"></p>
+  </section>
+
+  <section>
+    <h2 data-t="install_title"></h2>
+    <ol data-list="install_list"></ol>
+  </section>
+
+  <footer>
+    <span data-t="support"></span> <a href="mailto:fileferryapp@gmail.com">fileferryapp@gmail.com</a>
+    <br><span data-t="footer_note"></span>
+  </footer>
+</div>
+
+<script>
+const T = {
+  en: {
+    tagline: "Upload, copy and manage files on file hosts",
+    dl_win: "Download for Windows", dl_win_note: "Installer, Windows 10/11",
+    dl_linux: "Download for Linux", dl_linux_note: "tar.gz, x86-64",
+    all_releases: "All versions and changes",
+    latest: "Latest version {v}, {d}",
+    features_title: "What it does",
+    f1_t: "Two panes, like a commander", f1: "Your PC on one side, your Keep2Share, FileBoom or Florenfile account on the other. Copy (F5), move (F6), rename, create folders — with the keyboard.",
+    f2_t: "Upload to several servers", f2: "Upload files and folders from your PC to K2S, FileBoom and Florenfile at once, with a queue, progress and speed.",
+    f3_t: "Upload by link", f3: "Paste a Gofile, Pixeldrain, Workupload, Buzzheavier, K2S or FileBoom link — the file goes to your servers through your PC.",
+    f4_t: "Clone instead of re-uploading", f4: "A file uploaded to one of K2S / FileBoom appears on the other by hash, without uploading it again.",
+    f5_t: "Survives a bad connection", f5: "Automatic retries after a lost connection, restart of slow uploads, fair sharing of your bandwidth.",
+    f6_t: "Links, search, images", f6: "Copy links of finished uploads, instant search across all folders, image upload to imagetwist with BBCode.",
+    plans_title: "Free and Premium",
+    free_price: "0", free_note: "Without a key",
+    free_list: ["All main servers: K2S, FileBoom, Florenfile", "Upload of local files and folders", "One upload per server at a time", "Search, links, access settings, notifications", "Images: up to 5 at once, one service"],
+    pro_note: "Premium forever + 1 year of updates. Then updates: 5 USDT per year, same key.",
+    pro_list: ["Everything in Free", "Upload by link from Gofile, Pixeldrain, Workupload, Buzzheavier, K2S, FileBoom", "Copy and move between servers, clone K2S ↔ FileBoom by hash", "Several uploads per server, speed control and restarts", "Automatic retries after a lost connection", "Removal of older versions (v1 → v2) after upload", "Images: no limits, whole folders, several services", "One key — 2 PCs"],
+    buy: "How to buy: in the program open Settings → License → “Buy Premium...”. Pay in USDT (ERC20, BEP20, TRC20, Solana, TON) and send the transaction ID — the key comes back by email.",
+    install_title: "Install",
+    install_list: ["Windows: run FileFerry-…-windows-setup.exe. By default it installs only for you (no administrator rights needed).", "Linux: unpack the tar.gz and run ./FileFerry. install-desktop.sh adds it to the application menu.", "On first start enter your K2S / FileBoom API token and/or Florenfile FTP login — the “Where to get keys and logins?” link explains where to find them.", "The program checks for new versions itself."],
+    support: "Questions and bug reports:",
+    footer_note: "Keys and passwords are kept in your system's password store and are sent only to the servers they belong to."
+  },
+  de: {
+    tagline: "Dateien auf Filehostern hochladen, kopieren und verwalten",
+    dl_win: "Für Windows herunterladen", dl_win_note: "Installationsprogramm, Windows 10/11",
+    dl_linux: "Für Linux herunterladen", dl_linux_note: "tar.gz, x86-64",
+    all_releases: "Alle Versionen und Änderungen",
+    latest: "Neueste Version {v}, {d}",
+    features_title: "Was es kann",
+    f1_t: "Zwei Bereiche, wie ein Commander", f1: "Auf der einen Seite dein PC, auf der anderen dein Keep2Share-, FileBoom- oder Florenfile-Konto. Kopieren (F5), Verschieben (F6), Umbenennen, Ordner anlegen — per Tastatur.",
+    f2_t: "Auf mehrere Server hochladen", f2: "Dateien und Ordner vom PC gleichzeitig zu K2S, FileBoom und Florenfile hochladen, mit Warteschlange, Fortschritt und Geschwindigkeit.",
+    f3_t: "Upload per Link", f3: "Füge einen Link von Gofile, Pixeldrain, Workupload, Buzzheavier, K2S oder FileBoom ein — die Datei gelangt über deinen PC auf deine Server.",
+    f4_t: "Klonen statt erneut hochladen", f4: "Eine auf K2S oder FileBoom hochgeladene Datei erscheint per Hash auf dem anderen, ohne erneuten Upload.",
+    f5_t: "Hält schlechte Verbindungen aus", f5: "Automatische Wiederholungen nach Verbindungsabbruch, Neustart langsamer Uploads, faire Aufteilung der Bandbreite.",
+    f6_t: "Links, Suche, Bilder", f6: "Links fertiger Uploads kopieren, Sofortsuche in allen Ordnern, Bild-Upload zu imagetwist mit BBCode.",
+    plans_title: "Free und Premium",
+    free_price: "0", free_note: "Ohne Schlüssel",
+    free_list: ["Alle Hauptserver: K2S, FileBoom, Florenfile", "Upload lokaler Dateien und Ordner", "Ein Upload pro Server gleichzeitig", "Suche, Links, Zugriffseinstellungen, Benachrichtigungen", "Bilder: bis zu 5 auf einmal, ein Dienst"],
+    pro_note: "Premium für immer + 1 Jahr Updates. Danach Updates: 5 USDT pro Jahr, gleicher Schlüssel.",
+    pro_list: ["Alles aus Free", "Upload per Link von Gofile, Pixeldrain, Workupload, Buzzheavier, K2S, FileBoom", "Kopieren und Verschieben zwischen Servern, Klon K2S ↔ FileBoom per Hash", "Mehrere Uploads pro Server, Geschwindigkeitskontrolle und Neustarts", "Automatische Wiederholungen nach Verbindungsabbruch", "Löschen älterer Versionen (v1 → v2) nach dem Upload", "Bilder: ohne Limits, ganze Ordner, mehrere Dienste", "Ein Schlüssel — 2 PCs"],
+    buy: "So kaufst du: Im Programm Einstellungen → Lizenz → „Premium kaufen...“ öffnen. In USDT bezahlen (ERC20, BEP20, TRC20, Solana, TON) und die Transaktions-ID senden — der Schlüssel kommt per E-Mail.",
+    install_title: "Installation",
+    install_list: ["Windows: FileFerry-…-windows-setup.exe starten. Standardmäßig nur für dich installiert (keine Administratorrechte nötig).", "Linux: tar.gz entpacken und ./FileFerry starten. install-desktop.sh fügt es dem Anwendungsmenü hinzu.", "Beim ersten Start den K2S-/FileBoom-API-Token und/oder den Florenfile-FTP-Login eingeben — der Link „Woher bekomme ich Schlüssel und Logins?“ erklärt, wo man sie findet.", "Das Programm prüft selbst auf neue Versionen."],
+    support: "Fragen und Fehlerberichte:",
+    footer_note: "Schlüssel und Passwörter liegen im Passwortspeicher deines Systems und werden nur an die zugehörigen Server gesendet."
+  },
+  uk: {
+    tagline: "Заливка, копіювання й керування файлами на файлообмінниках",
+    dl_win: "Завантажити для Windows", dl_win_note: "Інсталятор, Windows 10/11",
+    dl_linux: "Завантажити для Linux", dl_linux_note: "tar.gz, x86-64",
+    all_releases: "Усі версії та зміни",
+    latest: "Остання версія {v}, {d}",
+    features_title: "Що вміє",
+    f1_t: "Дві панелі, як у командері", f1: "З одного боку твій ПК, з іншого — акаунт Keep2Share, FileBoom чи Florenfile. Копіювання (F5), переміщення (F6), перейменування, нові теки — з клавіатури.",
+    f2_t: "Заливка на кілька серверів", f2: "Файли й теки з ПК одразу на K2S, FileBoom і Florenfile, з чергою, прогресом і швидкістю.",
+    f3_t: "Заливка за посиланням", f3: "Встав посилання Gofile, Pixeldrain, Workupload, Buzzheavier, K2S чи FileBoom — файл піде на твої сервери через ПК.",
+    f4_t: "Клон замість повторної заливки", f4: "Файл, залитий на K2S чи FileBoom, з'являється на другому по хешу, без повторної заливки.",
+    f5_t: "Не боїться поганого зв'язку", f5: "Автоповтори після обриву, перезапуск повільних заливок, чесний поділ каналу.",
+    f6_t: "Посилання, пошук, картинки", f6: "Копіювання посилань готових заливок, миттєвий пошук по всіх теках, заливка зображень на imagetwist з BBCode.",
+    plans_title: "Free і Premium",
+    free_price: "0", free_note: "Без ключа",
+    free_list: ["Усі основні сервери: K2S, FileBoom, Florenfile", "Заливка локальних файлів і тек", "Одна заливка на сервер одночасно", "Пошук, посилання, доступ, сповіщення", "Зображення: до 5 за раз, один сервіс"],
+    pro_note: "Premium назавжди + рік оновлень. Далі оновлення — 5 USDT на рік, той самий ключ.",
+    pro_list: ["Усе з Free", "Заливка за посиланням з Gofile, Pixeldrain, Workupload, Buzzheavier, K2S, FileBoom", "Копіювання й переміщення між серверами, клон K2S ↔ FileBoom по хешу", "Кілька заливок на сервер, контроль швидкості й перезапуски", "Автоповтори після обриву зв'язку", "Видалення старих версій (v1 → v2) після заливки", "Зображення: без лімітів, цілі теки, кілька сервісів", "Один ключ — 2 ПК"],
+    buy: "Як купити: у програмі Налаштування → Ліцензія → «Купити Premium...». Оплата в USDT (ERC20, BEP20, TRC20, Solana, TON), надсилаєш ID транзакції — ключ приходить листом.",
+    install_title: "Встановлення",
+    install_list: ["Windows: запусти FileFerry-…-windows-setup.exe. За замовчуванням ставиться лише для тебе (права адміністратора не потрібні).", "Linux: розпакуй tar.gz і запусти ./FileFerry. install-desktop.sh додасть програму в меню.", "При першому запуску введи токен API K2S / FileBoom і/або логін FTP Florenfile — посилання «Де взяти ключі й логіни?» підкаже, де їх знайти.", "Про нові версії програма скаже сама."],
+    support: "Питання й звіти про помилки:",
+    footer_note: "Ключі й паролі зберігаються в системному сховищі паролів і надсилаються лише на ті сервери, до яких належать."
+  }
+};
+const NAMES = { en: "English", de: "Deutsch", uk: "Українська" };  // англійська першою, далі за англійською назвою
+let release = null;
+
+function pickLang() {
+  const saved = localStorage.getItem("ff-lang");
+  if (saved && T[saved]) return saved;
+  for (const l of navigator.languages || [navigator.language || ""]) {
+    const c = l.slice(0, 2).toLowerCase();
+    if (T[c]) return c;
+  }
+  return "en";
+}
+
+function render(lang) {
+  const t = T[lang];
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-t]").forEach(el => { el.textContent = t[el.dataset.t]; });
+  document.querySelectorAll("[data-list]").forEach(el => {
+    el.innerHTML = "";
+    for (const item of t[el.dataset.list]) { const li = document.createElement("li"); li.textContent = item; el.appendChild(li); }
+  });
+  document.querySelectorAll("#langs button").forEach(b => b.classList.toggle("on", b.dataset.lang === lang));
+  showRelease(lang);
+}
+
+function showRelease(lang) {
+  if (!release) return;
+  const d = new Date(release.published_at).toLocaleDateString(lang === "uk" ? "uk-UA" : lang);
+  const line = T[lang].latest.replace("{v}", release.tag_name.replace(/^v/, "")).replace("{d}", d);
+  const ver = document.getElementById("ver");
+  ver.innerHTML = "";
+  ver.append(line + " · ");
+  const a = document.createElement("a");
+  a.href = release.html_url; a.textContent = T[lang].all_releases;
+  ver.appendChild(a);
+}
+
+const langs = document.getElementById("langs");
+for (const [code, name] of Object.entries(NAMES)) {
+  const b = document.createElement("button");
+  b.textContent = name; b.dataset.lang = code;
+  b.onclick = () => { localStorage.setItem("ff-lang", code); render(code); };
+  langs.appendChild(b);
+}
+let current = pickLang();
+render(current);
+
+// Кнопки ведуть прямо на файли останнього релізу; без зв'язку з API — на сторінку релізу.
+fetch("https://api.github.com/repos/Kum-Zero/fileferry/releases/latest")
+  .then(r => r.ok ? r.json() : Promise.reject(r.status))
+  .then(rel => {
+    release = rel;
+    const find = suffix => (rel.assets || []).find(a => a.name.endsWith(suffix));
+    const win = find("-windows-setup.exe") || find("-windows.zip");
+    const linux = find("-linux.tar.gz");
+    if (win) document.getElementById("dl-win").href = win.browser_download_url;
+    if (linux) document.getElementById("dl-linux").href = linux.browser_download_url;
+    showRelease(document.documentElement.lang);
+  })
+  .catch(() => {});
+</script>
+</body>
+</html>
