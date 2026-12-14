@@ -69,6 +69,7 @@
         <a class="btn" id="dl-win" href="https://github.com/Kum-Zero/fileferry/releases/latest"><span data-t="dl_win"></span><small data-t="dl_win_note"></small></a>
         <a class="btn" id="dl-linux" href="https://github.com/Kum-Zero/fileferry/releases/latest"><span data-t="dl_linux"></span><small data-t="dl_linux_note"></small></a>
       </div>
+      <div class="ver" id="vt" hidden><a id="vt-link" href="#" data-t="vt"></a></div>
       <div class="ver" id="ver"><a href="https://github.com/Kum-Zero/fileferry/releases" data-t="all_releases"></a></div>
     </div>
   </div>
@@ -122,6 +123,7 @@ const T = {
     dl_win: "Download for Windows", dl_win_note: "Installer, Windows 10/11",
     dl_linux: "Download for Linux", dl_linux_note: "tar.gz, x86-64",
     all_releases: "All versions and changes",
+    vt: "Windows installer checked by VirusTotal",
     latest: "Latest version {v}, {d}",
     features_title: "What it does",
     f1_t: "Two panes, like a commander", f1: "Your PC on one side, your Keep2Share, FileBoom or Florenfile account on the other. Copy (F5), move (F6), rename, create folders — with the keyboard.",
@@ -146,6 +148,7 @@ const T = {
     dl_win: "Für Windows herunterladen", dl_win_note: "Installationsprogramm, Windows 10/11",
     dl_linux: "Für Linux herunterladen", dl_linux_note: "tar.gz, x86-64",
     all_releases: "Alle Versionen und Änderungen",
+    vt: "Windows-Installationsprogramm von VirusTotal geprüft",
     latest: "Neueste Version {v}, {d}",
     features_title: "Was es kann",
     f1_t: "Zwei Bereiche, wie ein Commander", f1: "Auf der einen Seite dein PC, auf der anderen dein Keep2Share-, FileBoom- oder Florenfile-Konto. Kopieren (F5), Verschieben (F6), Umbenennen, Ordner anlegen — per Tastatur.",
@@ -170,6 +173,7 @@ const T = {
     dl_win: "Завантажити для Windows", dl_win_note: "Інсталятор, Windows 10/11",
     dl_linux: "Завантажити для Linux", dl_linux_note: "tar.gz, x86-64",
     all_releases: "Усі версії та зміни",
+    vt: "Інсталятор для Windows перевірено VirusTotal",
     latest: "Остання версія {v}, {d}",
     features_title: "Що вміє",
     f1_t: "Дві панелі, як у командері", f1: "З одного боку твій ПК, з іншого — акаунт Keep2Share, FileBoom чи Florenfile. Копіювання (F5), переміщення (F6), перейменування, нові теки — з клавіатури.",
@@ -246,6 +250,12 @@ fetch("https://api.github.com/repos/Kum-Zero/fileferry/releases/latest")
     const win = find("-windows-setup.exe") || find("-windows.zip");
     const linux = find("-linux.tar.gz");
     if (win) document.getElementById("dl-win").href = win.browser_download_url;
+    // GitHub дає sha256 файлу — звіт VirusTotal саме для цієї версії інсталятора
+    const sha = win && /^sha256:([0-9a-f]{64})$/.exec(win.digest || "");
+    if (sha) {
+      document.getElementById("vt-link").href = "https://www.virustotal.com/gui/file/" + sha[1];
+      document.getElementById("vt").hidden = false;
+    }
     if (linux) document.getElementById("dl-linux").href = linux.browser_download_url;
     showRelease(document.documentElement.lang);
   })
