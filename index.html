@@ -90,13 +90,13 @@
     <h2 data-t="plans_title"></h2>
     <div class="plans">
       <div class="plan">
-        <h3>Free</h3>
+        <h3 data-t="free_title"></h3>
         <div class="price" data-t="free_price"></div>
         <div class="price-note" data-t="free_note"></div>
         <ul data-list="free_list"></ul>
       </div>
       <div class="plan pro">
-        <h3>Premium</h3>
+        <h3 data-t="pro_title"></h3>
         <div class="price">10 USDT</div>
         <div class="price-note" data-t="pro_note"></div>
         <ul data-list="pro_list"></ul>
@@ -132,12 +132,13 @@ const T = {
     f4_t: "Clone instead of re-uploading", f4: "A file uploaded to one of K2S / FileBoom appears on the other by hash, without uploading it again.",
     f5_t: "Survives a bad connection", f5: "Automatic retries after a lost connection, restart of slow uploads, fair sharing of your bandwidth.",
     f6_t: "Links, search, images", f6: "Copy links of finished uploads, instant search across all folders, image upload to imagetwist with BBCode.",
-    plans_title: "Free and Premium",
+    plans_title: "Free and registered version",
+    free_title: "Free", pro_title: "Registered",
     free_price: "0", free_note: "Without a key",
     free_list: ["All main servers: K2S, FileBoom, Florenfile", "Upload of local files and folders", "One upload per server at a time", "Search, links, access settings, notifications", "Images: up to 5 at once, one service"],
-    pro_note: "Premium forever + 1 year of updates. Then updates: 5 USDT per year, same key.",
+    pro_note: "The key has no time limit. Versions released within a year of getting the key stay registered forever. After the year, new versions run as Free until you renew (5 USDT per year, same key). If you don't update, the key keeps working.",
     pro_list: ["Everything in Free", "Upload by link from Gofile, Pixeldrain, Workupload, Buzzheavier, K2S, FileBoom", "Copy and move between servers, clone K2S ↔ FileBoom by hash", "Several uploads per server, speed control and restarts", "Automatic retries after a lost connection", "Images: no limits, whole folders, several services", "One key — 2 PCs"],
-    buy: "How to buy: in the program open Settings → License → “Buy Premium...”. Pay in USDT (ERC20, BEP20, TRC20, Solana, TON) and send the transaction ID — the key comes back by email.",
+    buy: "How to buy: in the program open Settings → License → “Register...”. Pay in USDT (ERC20, BEP20, TRC20, Solana, TON) and send the transaction ID — the key comes back by email.",
     install_title: "Install",
     install_list: ["Windows: run FileFerry-…-windows-setup.exe. By default it installs only for you (no administrator rights needed).", "If Windows shows “Windows protected your PC”, click “More info” → “Run anyway”: the program is not signed with a paid certificate yet.", "Without installing: unpack FileFerry-…-windows.zip anywhere and run FileFerry.exe. Settings are kept in %APPDATA%\\FileFerry; put an empty .env file next to FileFerry.exe and everything stays in that folder (portable, e.g. on a USB stick).", "Linux: unpack the tar.gz and run ./FileFerry. install-desktop.sh adds it to the application menu.", "On first start enter your K2S / FileBoom API token and/or Florenfile FTP login — the “Where to get keys and logins?” link explains where to find them.", "The program checks for new versions itself."],
     support: "Questions and bug reports:",
@@ -157,12 +158,13 @@ const T = {
     f4_t: "Klonen statt erneut hochladen", f4: "Eine auf K2S oder FileBoom hochgeladene Datei erscheint per Hash auf dem anderen, ohne erneuten Upload.",
     f5_t: "Hält schlechte Verbindungen aus", f5: "Automatische Wiederholungen nach Verbindungsabbruch, Neustart langsamer Uploads, faire Aufteilung der Bandbreite.",
     f6_t: "Links, Suche, Bilder", f6: "Links fertiger Uploads kopieren, Sofortsuche in allen Ordnern, Bild-Upload zu imagetwist mit BBCode.",
-    plans_title: "Free und Premium",
+    plans_title: "Kostenlos und registriert",
+    free_title: "Kostenlos", pro_title: "Registriert",
     free_price: "0", free_note: "Ohne Schlüssel",
     free_list: ["Alle Hauptserver: K2S, FileBoom, Florenfile", "Upload lokaler Dateien und Ordner", "Ein Upload pro Server gleichzeitig", "Suche, Links, Zugriffseinstellungen, Benachrichtigungen", "Bilder: bis zu 5 auf einmal, ein Dienst"],
-    pro_note: "Premium für immer + 1 Jahr Updates. Danach Updates: 5 USDT pro Jahr, gleicher Schlüssel.",
-    pro_list: ["Alles aus Free", "Upload per Link von Gofile, Pixeldrain, Workupload, Buzzheavier, K2S, FileBoom", "Kopieren und Verschieben zwischen Servern, Klon K2S ↔ FileBoom per Hash", "Mehrere Uploads pro Server, Geschwindigkeitskontrolle und Neustarts", "Automatische Wiederholungen nach Verbindungsabbruch", "Bilder: ohne Limits, ganze Ordner, mehrere Dienste", "Ein Schlüssel — 2 PCs"],
-    buy: "So kaufst du: Im Programm Einstellungen → Lizenz → „Premium kaufen...“ öffnen. In USDT bezahlen (ERC20, BEP20, TRC20, Solana, TON) und die Transaktions-ID senden — der Schlüssel kommt per E-Mail.",
+    pro_note: "Der Schlüssel ist zeitlich unbegrenzt. Versionen, die innerhalb eines Jahres nach Erhalt des Schlüssels erscheinen, bleiben für immer registriert. Nach dem Jahr laufen neue Versionen als kostenlose Version, bis du verlängerst (5 USDT pro Jahr, gleicher Schlüssel). Ohne Updates funktioniert der Schlüssel weiter.",
+    pro_list: ["Alles aus der kostenlosen Version", "Upload per Link von Gofile, Pixeldrain, Workupload, Buzzheavier, K2S, FileBoom", "Kopieren und Verschieben zwischen Servern, Klon K2S ↔ FileBoom per Hash", "Mehrere Uploads pro Server, Geschwindigkeitskontrolle und Neustarts", "Automatische Wiederholungen nach Verbindungsabbruch", "Bilder: ohne Limits, ganze Ordner, mehrere Dienste", "Ein Schlüssel — 2 PCs"],
+    buy: "So kaufst du: Im Programm Einstellungen → Lizenz → „Registrieren...“ öffnen. In USDT bezahlen (ERC20, BEP20, TRC20, Solana, TON) und die Transaktions-ID senden — der Schlüssel kommt per E-Mail.",
     install_title: "Installation",
     install_list: ["Windows: FileFerry-…-windows-setup.exe starten. Standardmäßig nur für dich installiert (keine Administratorrechte nötig).", "Zeigt Windows „Der Computer wurde durch Windows geschützt“, klicke auf „Weitere Informationen“ → „Trotzdem ausführen“: Das Programm ist noch nicht mit einem kostenpflichtigen Zertifikat signiert.", "Ohne Installation: FileFerry-…-windows.zip an beliebiger Stelle entpacken und FileFerry.exe starten. Einstellungen liegen in %APPDATA%\\FileFerry; mit einer leeren .env-Datei neben FileFerry.exe bleibt alles in diesem Ordner (portabel, z. B. auf einem USB-Stick).", "Linux: tar.gz entpacken und ./FileFerry starten. install-desktop.sh fügt es dem Anwendungsmenü hinzu.", "Beim ersten Start den K2S-/FileBoom-API-Token und/oder den Florenfile-FTP-Login eingeben — der Link „Woher bekomme ich Schlüssel und Logins?“ erklärt, wo man sie findet.", "Das Programm prüft selbst auf neue Versionen."],
     support: "Fragen und Fehlerberichte:",
@@ -182,12 +184,13 @@ const T = {
     f4_t: "Клон замість повторної заливки", f4: "Файл, залитий на K2S чи FileBoom, з'являється на другому по хешу, без повторної заливки.",
     f5_t: "Не боїться поганого зв'язку", f5: "Автоповтори після обриву, перезапуск повільних заливок, чесний поділ каналу.",
     f6_t: "Посилання, пошук, картинки", f6: "Копіювання посилань готових заливок, миттєвий пошук по всіх теках, заливка зображень на imagetwist з BBCode.",
-    plans_title: "Free і Premium",
+    plans_title: "Безкоштовна і зареєстрована версія",
+    free_title: "Безкоштовна", pro_title: "Зареєстрована",
     free_price: "0", free_note: "Без ключа",
     free_list: ["Усі основні сервери: K2S, FileBoom, Florenfile", "Заливка локальних файлів і тек", "Одна заливка на сервер одночасно", "Пошук, посилання, доступ, сповіщення", "Зображення: до 5 за раз, один сервіс"],
-    pro_note: "Premium назавжди + рік оновлень. Далі оновлення — 5 USDT на рік, той самий ключ.",
-    pro_list: ["Усе з Free", "Заливка за посиланням з Gofile, Pixeldrain, Workupload, Buzzheavier, K2S, FileBoom", "Копіювання й переміщення між серверами, клон K2S ↔ FileBoom по хешу", "Кілька заливок на сервер, контроль швидкості й перезапуски", "Автоповтори після обриву зв'язку", "Зображення: без лімітів, цілі теки, кілька сервісів", "Один ключ — 2 ПК"],
-    buy: "Як купити: у програмі Налаштування → Ліцензія → «Купити Premium...». Оплата в USDT (ERC20, BEP20, TRC20, Solana, TON), надсилаєш ID транзакції — ключ приходить листом.",
+    pro_note: "Ключ не обмежений у часі. Версії, що вийшли за рік від видачі ключа, працюють зареєстрованими назавжди. Після року нові версії працюватимуть як безкоштовні, доки не продовжиш реєстрацію (5 USDT на рік, той самий ключ). Якщо не оновлюватись, ключ працює безстроково.",
+    pro_list: ["Усе з безкоштовної версії", "Заливка за посиланням з Gofile, Pixeldrain, Workupload, Buzzheavier, K2S, FileBoom", "Копіювання й переміщення між серверами, клон K2S ↔ FileBoom по хешу", "Кілька заливок на сервер, контроль швидкості й перезапуски", "Автоповтори після обриву зв'язку", "Зображення: без лімітів, цілі теки, кілька сервісів", "Один ключ — 2 ПК"],
+    buy: "Як купити: у програмі Налаштування → Ліцензія → «Зареєструвати...». Оплата в USDT (ERC20, BEP20, TRC20, Solana, TON), надсилаєш ID транзакції — ключ приходить листом.",
     install_title: "Встановлення",
     install_list: ["Windows: запусти FileFerry-…-windows-setup.exe. За замовчуванням ставиться лише для тебе (права адміністратора не потрібні).", "Якщо Windows покаже «Windows захистила ваш ПК», натисни «Докладніше» → «Усе одно запустити»: програма поки не підписана платним сертифікатом.", "Без встановлення: розпакуй FileFerry-…-windows.zip у будь-яку теку і запусти FileFerry.exe. Налаштування зберігаються в %APPDATA%\\FileFerry; поклади порожній файл .env поруч із FileFerry.exe — і все лишатиметься в цій теці (портативно, напр. на флешці).", "Linux: розпакуй tar.gz і запусти ./FileFerry. install-desktop.sh додасть програму в меню.", "При першому запуску введи токен API K2S / FileBoom і/або логін FTP Florenfile — посилання «Де взяти ключі й логіни?» підкаже, де їх знайти.", "Про нові версії програма скаже сама."],
     support: "Питання й звіти про помилки:",
