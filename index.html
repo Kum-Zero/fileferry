@@ -3,8 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FileFerry — upload, copy and manage files on file hosts</title>
-<meta name="description" content="FileFerry: a two-pane desktop file manager for Keep2Share, FileBoom and Florenfile. Upload from your PC, transfer by link, clone between servers. Windows and Linux.">
+<title>FileFerry — Keep2Share (K2S) and FileBoom uploader and file manager</title>
+<meta name="description" content="FileFerry is a free desktop uploader and two-pane file manager for Keep2Share (K2S), FileBoom and Florenfile: upload files and folders, upload by link, clone between servers. Windows and Linux.">
+<meta name="keywords" content="Keep2Share uploader, K2S uploader, FileBoom uploader, Florenfile uploader, file host manager, file hosting uploader, desktop uploader">
+<link rel="canonical" href="https://kum-zero.github.io/fileferry/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FileFerry">
+<meta property="og:url" content="https://kum-zero.github.io/fileferry/">
+<meta property="og:title" content="FileFerry — Keep2Share (K2S) and FileBoom uploader">
+<meta property="og:description" content="Desktop uploader and two-pane file manager for Keep2Share, FileBoom and Florenfile. Windows and Linux, free version available.">
+<meta property="og:image" content="https://kum-zero.github.io/fileferry/icon.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "FileFerry",
+  "description": "Desktop uploader and two-pane file manager for Keep2Share (K2S), FileBoom and Florenfile file hosts.",
+  "url": "https://kum-zero.github.io/fileferry/",
+  "image": "https://kum-zero.github.io/fileferry/icon.png",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Windows 10, Windows 11, Linux",
+  "downloadUrl": "https://github.com/Kum-Zero/fileferry/releases/latest",
+  "offers": [
+    {"@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "USD"},
+    {"@type": "Offer", "name": "Registered", "price": "10", "priceCurrency": "USD"}
+  ]
+}
+</script>
 <link rel="icon" href="icon.png">
 <style>
   :root {
@@ -51,6 +77,9 @@
   .plan ul { margin: 0; padding-left: 20px; }
   .plan li { margin: 4px 0; }
   .buy { margin-top: 18px; color: var(--muted); }
+  .intro { margin: 0; max-width: 760px; }
+  .soon { margin: 18px 0 0; color: var(--muted); }
+  h2.lead { font-size: 22px; }
   ol li { margin: 6px 0; }
   footer { border-top: 1px solid var(--line); padding: 22px 0 40px; color: var(--muted); font-size: 14px; }
   @media (max-width: 640px) { .hero { flex-direction: column; text-align: center; } .dl { justify-content: center; } h1 { font-size: 36px; } }
@@ -61,90 +90,96 @@
   <header><div class="langs" id="langs"></div></header>
 
   <div class="hero">
-    <img src="icon.png" alt="FileFerry">
+    <img src="icon.png" alt="FileFerry icon" width="128" height="128">
     <div>
       <h1>FileFerry</h1>
-      <p class="tagline" data-t="tagline"></p>
+      <p class="tagline" data-t="tagline">Upload, copy and manage files on file hosts</p>
       <div class="dl">
-        <a class="btn" id="dl-win" href="https://github.com/Kum-Zero/fileferry/releases/latest"><span data-t="dl_win"></span><small data-t="dl_win_note"></small></a>
-        <a class="btn" id="dl-linux" href="https://github.com/Kum-Zero/fileferry/releases/latest"><span data-t="dl_linux"></span><small data-t="dl_linux_note"></small></a>
+        <a class="btn" id="dl-win" href="https://github.com/Kum-Zero/fileferry/releases/latest"><span data-t="dl_win">Download for Windows</span><small data-t="dl_win_note">Installer, Windows 10/11</small></a>
+        <a class="btn" id="dl-linux" href="https://github.com/Kum-Zero/fileferry/releases/latest"><span data-t="dl_linux">Download for Linux</span><small data-t="dl_linux_note">tar.gz, x86-64</small></a>
       </div>
-      <div class="ver" id="vt" hidden><a id="vt-link" href="#" data-t="vt"></a></div>
-      <div class="ver" id="ver"><a href="https://github.com/Kum-Zero/fileferry/releases" data-t="all_releases"></a></div>
+      <div class="ver" id="vt" hidden><a id="vt-link" href="#" data-t="vt">Windows installer checked by VirusTotal</a></div>
+      <div class="ver" id="ver"><a href="https://github.com/Kum-Zero/fileferry/releases" data-t="all_releases">All versions and changes</a></div>
     </div>
   </div>
 
   <section>
-    <h2 data-t="features_title"></h2>
-    <div class="grid">
-      <div class="card"><h3 data-t="f1_t"></h3><p data-t="f1"></p></div>
-      <div class="card"><h3 data-t="f2_t"></h3><p data-t="f2"></p></div>
-      <div class="card"><h3 data-t="f3_t"></h3><p data-t="f3"></p></div>
-      <div class="card"><h3 data-t="f4_t"></h3><p data-t="f4"></p></div>
-      <div class="card"><h3 data-t="f5_t"></h3><p data-t="f5"></p></div>
-      <div class="card"><h3 data-t="f6_t"></h3><p data-t="f6"></p></div>
-    </div>
+    <h2 class="lead" data-t="intro_title">Keep2Share and FileBoom uploader for Windows and Linux</h2>
+    <p class="intro" data-t="intro">FileFerry is a desktop uploader and file manager for file hosts. It works with your Keep2Share (K2S), FileBoom and Florenfile accounts through their API and FTP: upload files and whole folders to several file hosts at once, upload by link, copy and move files between servers, and manage folders, links and access in one window. There is a free version and a registered version.</p>
   </section>
 
   <section>
-    <h2 data-t="plans_title"></h2>
+    <h2 data-t="features_title">What it does</h2>
+    <div class="grid">
+      <div class="card"><h3 data-t="f1_t">Two panes, like a commander</h3><p data-t="f1">Your PC on one side, your Keep2Share, FileBoom or Florenfile account on the other. Copy (F5), move (F6), rename, create folders — with the keyboard.</p></div>
+      <div class="card"><h3 data-t="f2_t">Upload to several servers</h3><p data-t="f2">Upload files and folders from your PC to K2S, FileBoom and Florenfile at once, with a queue, progress and speed.</p></div>
+      <div class="card"><h3 data-t="f3_t">Upload by link</h3><p data-t="f3">Paste a Gofile, Pixeldrain, Workupload, Buzzheavier, K2S or FileBoom link — the file goes to your servers through your PC.</p></div>
+      <div class="card"><h3 data-t="f4_t">Clone instead of re-uploading</h3><p data-t="f4">A file uploaded to one of K2S / FileBoom appears on the other by hash, without uploading it again.</p></div>
+      <div class="card"><h3 data-t="f5_t">Survives a bad connection</h3><p data-t="f5">Automatic retries after a lost connection, restart of slow uploads, fair sharing of your bandwidth.</p></div>
+      <div class="card"><h3 data-t="f6_t">Links, search, images</h3><p data-t="f6">Copy links of finished uploads, instant search across all folders, image upload to imagetwist with BBCode.</p></div>
+    </div>
+    <p class="soon" data-t="soon">More file hosts are planned in the next updates: TezFiles and other popular servers. Missing one you use? Write to us.</p>
+  </section>
+
+  <section>
+    <h2 data-t="plans_title">Free and registered version</h2>
     <div class="plans">
       <div class="plan">
-        <h3 data-t="free_title"></h3>
-        <div class="price" data-t="free_price"></div>
-        <div class="price-note" data-t="free_note"></div>
-        <ul data-list="free_list"></ul>
+        <h3 data-t="free_title">Free</h3>
+        <div class="price" data-t="free_price">0</div>
+        <div class="price-note" data-t="free_note">Without a key</div>
+        <ul data-list="free_list">
+      <li>All main servers: K2S, FileBoom, Florenfile</li>
+      <li>Upload of local files and folders</li>
+      <li>One upload per server at a time</li>
+      <li>Search, links, access settings, notifications</li>
+      <li>Images: up to 5 at once, one service</li>
+    </ul>
       </div>
       <div class="plan pro">
-        <h3 data-t="pro_title"></h3>
+        <h3 data-t="pro_title">Registered</h3>
         <div class="price">10 USDT</div>
-        <div class="price-note" data-t="pro_note"></div>
-        <ul data-list="pro_list"></ul>
+        <div class="price-note" data-t="pro_note">The key has no time limit. Versions released within a year of getting the key stay registered forever. After the year, new versions run as Free until you renew (5 USDT per year, same key). If you don't update, the key keeps working.</div>
+        <ul data-list="pro_list">
+      <li>Everything in Free</li>
+      <li>Upload by link from Gofile, Pixeldrain, Workupload, Buzzheavier, K2S, FileBoom</li>
+      <li>Copy and move between servers, clone K2S ↔ FileBoom by hash</li>
+      <li>Several uploads per server, speed control and restarts</li>
+      <li>Automatic retries after a lost connection</li>
+      <li>Images: no limits, whole folders, several services</li>
+      <li>One key — 2 PCs</li>
+    </ul>
       </div>
     </div>
-    <p class="buy" data-t="buy"></p>
+    <p class="buy" data-t="buy">How to buy: in the program open Settings → License → “Register...”. Pay in USDT (ERC20, BEP20, TRC20, Solana, TON) and send the transaction ID — the key comes back by email.</p>
   </section>
 
   <section>
-    <h2 data-t="install_title"></h2>
-    <ol data-list="install_list"></ol>
+    <h2 data-t="install_title">Install</h2>
+    <ol data-list="install_list">
+      <li>Windows: run FileFerry-…-windows-setup.exe. By default it installs only for you (no administrator rights needed).</li>
+      <li>If Windows shows “Windows protected your PC”, click “More info” → “Run anyway”: the program is not signed with a paid certificate yet.</li>
+      <li>Without installing: unpack FileFerry-…-windows.zip anywhere and run FileFerry.exe. Settings are kept in %APPDATA%\FileFerry; put an empty .env file next to FileFerry.exe and everything stays in that folder (portable, e.g. on a USB stick).</li>
+      <li>Linux: unpack the tar.gz and run ./FileFerry. install-desktop.sh adds it to the application menu.</li>
+      <li>On first start enter your K2S / FileBoom API token and/or Florenfile FTP login — the “Where to get keys and logins?” link explains where to find them.</li>
+      <li>The program checks for new versions itself.</li>
+    </ol>
   </section>
 
   <footer>
-    <span data-t="support"></span> <a href="mailto:fileferryapp@gmail.com">fileferryapp@gmail.com</a>
-    <br><span data-t="footer_note"></span>
+    <span data-t="support">Questions and bug reports:</span> <a href="mailto:fileferryapp@gmail.com">fileferryapp@gmail.com</a>
+    <br><span data-t="footer_note">Keys and passwords are kept in your system's password store and are sent only to the servers they belong to.</span>
   </footer>
 </div>
 
 <script>
 const T = {
-  en: {
-    tagline: "Upload, copy and manage files on file hosts",
-    dl_win: "Download for Windows", dl_win_note: "Installer, Windows 10/11",
-    dl_linux: "Download for Linux", dl_linux_note: "tar.gz, x86-64",
-    all_releases: "All versions and changes",
-    vt: "Windows installer checked by VirusTotal",
-    latest: "Latest version {v}, {d}",
-    features_title: "What it does",
-    f1_t: "Two panes, like a commander", f1: "Your PC on one side, your Keep2Share, FileBoom or Florenfile account on the other. Copy (F5), move (F6), rename, create folders — with the keyboard.",
-    f2_t: "Upload to several servers", f2: "Upload files and folders from your PC to K2S, FileBoom and Florenfile at once, with a queue, progress and speed.",
-    f3_t: "Upload by link", f3: "Paste a Gofile, Pixeldrain, Workupload, Buzzheavier, K2S or FileBoom link — the file goes to your servers through your PC.",
-    f4_t: "Clone instead of re-uploading", f4: "A file uploaded to one of K2S / FileBoom appears on the other by hash, without uploading it again.",
-    f5_t: "Survives a bad connection", f5: "Automatic retries after a lost connection, restart of slow uploads, fair sharing of your bandwidth.",
-    f6_t: "Links, search, images", f6: "Copy links of finished uploads, instant search across all folders, image upload to imagetwist with BBCode.",
-    plans_title: "Free and registered version",
-    free_title: "Free", pro_title: "Registered",
-    free_price: "0", free_note: "Without a key",
-    free_list: ["All main servers: K2S, FileBoom, Florenfile", "Upload of local files and folders", "One upload per server at a time", "Search, links, access settings, notifications", "Images: up to 5 at once, one service"],
-    pro_note: "The key has no time limit. Versions released within a year of getting the key stay registered forever. After the year, new versions run as Free until you renew (5 USDT per year, same key). If you don't update, the key keeps working.",
-    pro_list: ["Everything in Free", "Upload by link from Gofile, Pixeldrain, Workupload, Buzzheavier, K2S, FileBoom", "Copy and move between servers, clone K2S ↔ FileBoom by hash", "Several uploads per server, speed control and restarts", "Automatic retries after a lost connection", "Images: no limits, whole folders, several services", "One key — 2 PCs"],
-    buy: "How to buy: in the program open Settings → License → “Register...”. Pay in USDT (ERC20, BEP20, TRC20, Solana, TON) and send the transaction ID — the key comes back by email.",
-    install_title: "Install",
-    install_list: ["Windows: run FileFerry-…-windows-setup.exe. By default it installs only for you (no administrator rights needed).", "If Windows shows “Windows protected your PC”, click “More info” → “Run anyway”: the program is not signed with a paid certificate yet.", "Without installing: unpack FileFerry-…-windows.zip anywhere and run FileFerry.exe. Settings are kept in %APPDATA%\\FileFerry; put an empty .env file next to FileFerry.exe and everything stays in that folder (portable, e.g. on a USB stick).", "Linux: unpack the tar.gz and run ./FileFerry. install-desktop.sh adds it to the application menu.", "On first start enter your K2S / FileBoom API token and/or Florenfile FTP login — the “Where to get keys and logins?” link explains where to find them.", "The program checks for new versions itself."],
-    support: "Questions and bug reports:",
-    footer_note: "Keys and passwords are kept in your system's password store and are sent only to the servers they belong to."
-  },
+  // English lives in the HTML above (search engines read it without JS); see readEnglish()
+  en: { latest: "Latest version {v}, {d}" },
   de: {
+    intro_title: "Keep2Share- und FileBoom-Uploader für Windows und Linux",
+    intro: "FileFerry ist ein Desktop-Uploader und Dateimanager für Filehoster. Er arbeitet über API und FTP mit deinen Konten bei Keep2Share (K2S), FileBoom und Florenfile: Dateien und ganze Ordner gleichzeitig zu mehreren Filehostern hochladen, Upload per Link, Dateien zwischen Servern kopieren und verschieben, Ordner, Links und Zugriff in einem Fenster verwalten. Es gibt eine kostenlose und eine registrierte Version.",
+    soon: "Weitere Filehoster sind für die nächsten Updates geplant: TezFiles und andere beliebte Server. Fehlt dir einer? Schreib uns.",
     tagline: "Dateien auf Filehostern hochladen, kopieren und verwalten",
     dl_win: "Für Windows herunterladen", dl_win_note: "Installationsprogramm, Windows 10/11",
     dl_linux: "Für Linux herunterladen", dl_linux_note: "tar.gz, x86-64",
@@ -171,6 +206,9 @@ const T = {
     footer_note: "Schlüssel und Passwörter liegen im Passwortspeicher deines Systems und werden nur an die zugehörigen Server gesendet."
   },
   uk: {
+    intro_title: "Заливка на Keep2Share і FileBoom для Windows і Linux",
+    intro: "FileFerry — програма для заливки файлів і менеджер файлів для файлообмінників. Працює з твоїми акаунтами Keep2Share (K2S), FileBoom і Florenfile через API та FTP: заливка файлів і цілих тек одразу на кілька файлообмінників, заливка за посиланням, копіювання й переміщення між серверами, теки, посилання й доступ в одному вікні. Є безкоштовна і зареєстрована версія.",
+    soon: "У наступних оновленнях плануються нові файлообмінники: TezFiles та інші популярні сервери. Бракує твого? Напиши нам.",
     tagline: "Заливка, копіювання й керування файлами на файлообмінниках",
     dl_win: "Завантажити для Windows", dl_win_note: "Інсталятор, Windows 10/11",
     dl_linux: "Завантажити для Linux", dl_linux_note: "tar.gz, x86-64",
@@ -199,6 +237,12 @@ const T = {
 };
 const NAMES = { en: "English", de: "Deutsch", uk: "Українська" };  // англійська першою, далі за англійською назвою
 let release = null;
+
+function readEnglish() {
+  document.querySelectorAll("[data-t]").forEach(el => { T.en[el.dataset.t] = el.textContent; });
+  document.querySelectorAll("[data-list]").forEach(el => { T.en[el.dataset.list] = [...el.children].map(li => li.textContent); });
+}
+readEnglish();
 
 function pickLang() {
   const saved = localStorage.getItem("ff-lang");
