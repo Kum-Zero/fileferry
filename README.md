@@ -4,12 +4,26 @@ FileFerry is a desktop uploader and two-pane file manager for file hosts: **Keep
 
 **Download and description: https://kum-zero.github.io/fileferry/** · [Latest release](https://github.com/Kum-Zero/fileferry/releases/latest)
 
+![Uploading two files to Keep2Share, FileBoom, TezFiles and Pixeldrain at once](screenshots/demo.gif)
+
 - Upload files and whole folders to several file hosts at once, with a queue, progress and speed
 - Upload by link from Gofile, Pixeldrain, Workupload, Buzzheavier, K2S, FileBoom and TezFiles
 - Copy and move files between servers, clone K2S ↔ FileBoom ↔ TezFiles by hash without re-uploading
 - Two panes like a commander: your PC on one side, your file host account on the other
 - Retries after a lost connection, speed control, instant search, links, access settings
 - Image upload to imagetwist with BBCode
+
+## Screenshots
+
+**Main window**: your PC on the left, Keep2Share on the right, the transfer queue with ready links below.
+
+![FileFerry main window with two panes and the transfer queue](screenshots/main.png)
+
+**Settings**: all servers and sources in one place.
+
+<img src="screenshots/settings.png" width="640" alt="FileFerry settings with the list of servers">
+
+*Demo files; the registered version is shown.*
 
 More file hosts are planned in the next updates: Gofile, Buzzheavier and other popular servers.
 
