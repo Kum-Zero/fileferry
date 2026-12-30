@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FileFerry manual — upload, copy and manage files on file hosts</title>
+<meta name="description" content="A short FileFerry manual: keys and logins, keyboard shortcuts, uploading files and links to Keep2Share, FileBoom, TezFiles, Pixeldrain, Gofile, Buzzheavier and Florenfile, the transfer queue.">
+<link rel="canonical" href="https://kum-zero.github.io/fileferry/manual.html">
+<link rel="icon" href="icon.png">
+<style>
+  :root {
+    --bg: #061b1c; --panel: #0f2f32; --panel2: #0b2528; --line: #1d4447;
+    --text: #e4ecec; --muted: #8aa5a6; --accent: #3fd6c8; --button: #055f59; --button-hover: #08786f;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  a { color: var(--accent); }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 0 20px 50px; }
+  header { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; padding: 14px 0; }
+  .home { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-weight: 600; }
+  .langs button { background: none; border: 1px solid var(--line); color: var(--muted); border-radius: 6px; padding: 4px 10px; margin-left: 6px; cursor: pointer; font: inherit; font-size: 14px; }
+  .langs button.on { color: var(--text); border-color: var(--accent); }
+  h1 { font-size: 34px; line-height: 1.2; margin: 24px 0 8px; }
+  .lead { color: var(--muted); margin: 0 0 20px; }
+  nav { background: var(--panel2); border: 1px solid var(--line); border-radius: 10px; padding: 14px 20px; }
+  nav ol { margin: 6px 0 0; padding-left: 22px; columns: 2; column-gap: 30px; }
+  section { padding: 26px 0 10px; border-top: 1px solid var(--line); margin-top: 26px; }
+  nav + section { border-top: none; margin-top: 0; }
+  h2 { font-size: 24px; margin: 0 0 10px; }
+  p { margin: 0 0 12px; }
+  ul { padding-left: 22px; margin: 0 0 12px; }
+  li { margin: 6px 0; }
+  .scroll { overflow-x: auto; margin: 0 0 14px; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { text-align: left; vertical-align: top; padding: 7px 14px 7px 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+  th { color: var(--muted); font-weight: 600; font-size: 14px; }
+  td:first-child { min-width: 130px; }
+  kbd { background: var(--panel); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; padding: 1px 7px; font: 14px/1.4 inherit; font-family: inherit; white-space: nowrap; }
+  .reg { display: inline-block; border: 1px solid #05a79a; color: var(--accent); border-radius: 5px; padding: 0 7px; font-size: 13px; font-weight: 400; line-height: 1.5; vertical-align: 1px; white-space: nowrap; }
+  .keys { white-space: nowrap; }
+  @media (max-width: 640px) { .three tr:first-child { display: none; } .three td { display: block; border: 0; padding: 0; } .three td:first-child { padding-top: 10px; font-weight: 600; } .three td:last-child { padding-bottom: 10px; border-bottom: 1px solid var(--line); } nav ol { columns: 1; } h1 { font-size: 28px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="home" href="./"><img src="icon.png" alt="" width="32" height="32">FileFerry</a>
+  <div class="langs" id="langs"></div>
+</header>
+<article id="en" lang="en">
+  <h1>How to use FileFerry</h1>
+  <p class="lead">The essentials, kept short. The mark <span class="reg">registered</span> means the feature is only in the registered version.</p>
+  <nav aria-label="Contents"><strong>Contents</strong>
+  <ol>
+    <li><a href="#en-start">Getting started</a></li>
+    <li><a href="#en-panes">Two panes</a></li>
+    <li><a href="#en-upload">Upload files from your PC</a></li>
+    <li><a href="#en-link">Upload by link</a></li>
+    <li><a href="#en-servers">Between servers</a></li>
+    <li><a href="#en-queue">The queue</a></li>
+    <li><a href="#en-notes">What to know about each server</a></li>
+    <li><a href="#en-images">Images</a></li>
+    <li><a href="#en-help">If something goes wrong</a></li>
+  </ol></nav>
+  <section id="en-start">
+    <h2>Getting started</h2>
+    <p>On the first start the Settings open. Enter keys only for the servers you use, and choose a theme and language. Later <span class="keys"><kbd>Ctrl</kbd> + <kbd>,</kbd></span> opens the same window.</p>
+    <div class="scroll"><table class="three">
+      <tr><th>Server</th><th>What you need</th><th>Where to get it</th></tr>
+      <tr><td>K2S, FileBoom <span class="reg">registered</span>, TezFiles <span class="reg">registered</span></td><td>one API token for all three</td><td><a href="https://workspace.moneyplatform.biz/tools/api">workspace.moneyplatform.biz/tools/api</a></td></tr>
+      <tr><td>Florenfile</td><td>FTP login and password, the same as on the website</td><td><a href="https://florenfile.com/?op=upload">florenfile.com</a></td></tr>
+      <tr><td>Pixeldrain</td><td>API key</td><td><a href="https://pixeldrain.com/user/api_keys">pixeldrain.com/user/api_keys</a></td></tr>
+      <tr><td>Gofile</td><td>Account token</td><td><a href="https://gofile.io/myprofile">gofile.io/myprofile</a></td></tr>
+      <tr><td>Buzzheavier</td><td>Account ID. Keep it safe: it is both login and password, and a lost one cannot be recovered</td><td><a href="https://buzzheavier.com/login">buzzheavier.com/login</a></td></tr>
+      <tr><td>imagetwist (images)</td><td>API key</td><td><a href="https://imagetwist.com/api">imagetwist.com/api</a></td></tr>
+    </table></div>
+    <p>Keys and passwords are kept in your system's password store and are sent only to the servers they belong to. Untick a server you don't need and it disappears from the program.</p>
+  </section>
+  <section id="en-panes">
+    <h2>Two panes</h2>
+    <p>Choose a server or “Local disk” above each pane. The rest works like a commander: you copy from one pane to the other.</p>
+    <p>The <strong>frame</strong> shows where the cursor is. The <strong>filled rows</strong> are selected. If nothing is selected, actions take the file in the frame.</p>
+    <div class="scroll"><table>
+      <tr><th>Key</th><th>What it does</th></tr>
+      <tr><td><kbd>F5</kbd></td><td>copy to the other pane</td></tr>
+      <tr><td><kbd>F6</kbd></td><td>move to the other pane</td></tr>
+      <tr><td><kbd>F2</kbd></td><td>rename</td></tr>
+      <tr><td><kbd>F7</kbd></td><td>new folder</td></tr>
+      <tr><td><kbd>Delete</kbd></td><td>delete</td></tr>
+      <tr><td><kbd>F4</kbd></td><td>refresh both panes</td></tr>
+      <tr><td><kbd>Tab</kbd></td><td>go to the other pane</td></tr>
+      <tr><td><kbd>Enter</kbd> / <kbd>Backspace</kbd></td><td>open a folder / one level up</td></tr>
+      <tr><td><kbd>Insert</kbd></td><td>select or unselect and go one row down</td></tr>
+      <tr><td><kbd>Space</kbd></td><td>select or unselect and stay in place</td></tr>
+      <tr><td><kbd>Shift</kbd> + arrows</td><td>select a range</td></tr>
+      <tr><td><kbd>*</kbd></td><td>invert the selection (selects everything if nothing is selected)</td></tr>
+      <tr><td><kbd>+</kbd></td><td>select by mask, for example *.rar</td></tr>
+      <tr><td><span class="keys"><kbd>Ctrl</kbd> + <kbd>U</kbd></span></td><td>the “Upload” window</td></tr>
+      <tr><td><kbd>F1</kbd></td><td>this page</td></tr>
+    </table></div>
+    <p><strong>Mouse:</strong> a click places the frame, <kbd>Ctrl</kbd> + click adds a file to the selection, <kbd>Shift</kbd> + click selects everything from the frame to the click. A click outside the selection clears it.</p>
+    <p><strong>Dragging</strong> to the other pane copies, with <kbd>Shift</kbd> it moves. You can also drop files from your file manager. All actions are in the right-click menu too.</p>
+    <p><strong>Search</strong> above the pane looks through all folders at once. <kbd>Enter</kbd> goes to the found file, <span class="keys"><kbd>Shift</kbd> + <kbd>Enter</kbd></span> lists all results.</p>
+  </section>
+  <section id="en-upload">
+    <h2>Upload files from your PC</h2>
+    <p><strong>The quickest way:</strong> open a folder on your disk on the left and a server folder on the right, select files and press <kbd>F5</kbd>.</p>
+    <p><strong>To several servers at once:</strong> select files, press “Upload...” (<span class="keys"><kbd>Ctrl</kbd> + <kbd>U</kbd></span>), tick the servers and choose the folders.</p>
+    <p>If you tick more than one of K2S, FileBoom and TezFiles, the file is uploaded from your PC only once. On the others it appears as a clone, without a second upload <span class="reg">registered</span>. Which of them gets the upload from the PC is set in Settings → General.</p>
+  </section>
+  <section id="en-link">
+    <h2>Upload by link <span class="reg">registered</span></h2>
+    <p>Copy a link, press <span class="keys"><kbd>Ctrl</kbd> + <kbd>U</kbd></span> and choose the servers. The program downloads the file to your PC, uploads it and cleans up after itself.</p>
+    <p>It accepts links from Gofile, Pixeldrain, Workupload, Buzzheavier, K2S, FileBoom and TezFiles. For a Gofile folder or a Pixeldrain list, “Choose files...” lets you tick the ones you need.</p>
+    <ul>
+      <li>Links from K2S, FileBoom and TezFiles need a premium account on that server.</li>
+      <li>If Buzzheavier shows a Cloudflare check, copy the link next to the download button on its website (https://ts.bzzhr.to/d/...) and paste that one.</li>
+      <li>The file takes up disk space for a while. You can change the folder: Settings → General → “Temporary folder”.</li>
+    </ul>
+  </section>
+  <section id="en-servers">
+    <h2>Between servers</h2>
+    <p><strong>Within one server</strong> <kbd>F6</kbd> moves files without downloading them.</p>
+    <p><strong>Between different servers</strong> <span class="reg">registered</span> <kbd>F5</kbd> copies. Between K2S, FileBoom and TezFiles this is an instant clone, and <kbd>F6</kbd> works there too. For all other servers the file goes through your PC, so you can only copy.</p>
+    <p><strong>Links:</strong> select files and press “Direct links”. <strong>Access</strong> (public or premium only) on K2S, FileBoom and TezFiles is changed with “Access...”.</p>
+    <p><strong>Download to disk</strong> with <kbd>F5</kbd> works from Florenfile, Pixeldrain, Gofile and Buzzheavier.</p>
+  </section>
+  <section id="en-queue">
+    <h2>The queue</h2>
+    <p>All transfers are at the bottom of the window. Right-click a row to restart, retry or cancel it, or to copy its link or status.</p>
+    <ul>
+      <li><strong>“At once”</strong> sets how many files go at the same time, from 1 to 5. The rest wait as “Queued”. The free version uploads one file per server at a time.</li>
+      <li><strong>“Restart”</strong> doesn't download anything twice: a download by link continues from where it was, and a file already on your PC is uploaded without a new download.</li>
+      <li><strong>Lost connection</strong> <span class="reg">registered</span>: the program tries again by itself, up to 10 times.</li>
+      <li><strong>“Auto-restart when speed <”</strong> <span class="reg">registered</span>: a slow upload is restarted automatically, up to 3 times. The fourth attempt is the last one and runs to the end, even if it is slow. After that you can restart it by hand.</li>
+      <li><strong>Waiting for the hash</strong> after a big file is normal: the server is still processing it, and the clone appears afterwards.</li>
+      <li><strong>Don't close the program</strong> while transfers are running: the queue is not kept after closing.</li>
+    </ul>
+  </section>
+  <section id="en-notes">
+    <h2>What to know about each server</h2>
+    <ul>
+      <li><strong>Florenfile:</strong> its FTP cannot move files into subfolders or rename them there. Renaming works only in the root folder. Access and public links are managed on the website.</li>
+      <li><strong>Pixeldrain:</strong> the free version shows “My files”. The file system with folders <span class="reg">registered</span> also needs a Pixeldrain subscription.</li>
+      <li><strong>Gofile:</strong> without Gofile Premium you see only what was uploaded through the program on this PC. With Gofile Premium you see all folders <span class="reg">registered</span>. Files uploaded to the root go to the FileFerry folder.</li>
+      <li><strong>Buzzheavier:</strong> keeps only a small free amount permanently, other files are temporary. A folder cannot hold two files with the same name: if the name is taken, the program suggests a new one or lets you abort.</li>
+    </ul>
+    <p>Registering FileFerry does not give you premium on the servers themselves: it is bought separately on their websites.</p>
+  </section>
+  <section id="en-images">
+    <h2>Images</h2>
+    <p>The Images tab uploads pictures to imagetwist or gifyu. For imagetwist you get ready BBCode with a thumbnail, for gifyu a direct link.</p>
+    <p>A double click copies the link. File names may contain only Latin letters and digits. Free: up to 5 images at once; whole folders and no limit: <span class="reg">registered</span>.</p>
+  </section>
+  <section id="en-help">
+    <h2>If something goes wrong</h2>
+    <ul>
+      <li>Hover over a row in the queue: the tooltip shows the full error text.</li>
+      <li>A server refuses to connect? Check the key in Settings. The “Where to get keys and logins?” link is there too.</li>
+      <li>“Bug report...” on the toolbar collects a log without keys and passwords and prepares an email.</li>
+    </ul>
+    <p>Or simply write to <a href="mailto:fileferryapp@gmail.com">fileferryapp@gmail.com</a>.</p>
+  </section>
+</article>
+<article id="de" lang="de" hidden>
+  <h1>So benutzt du FileFerry</h1>
+  <p class="lead">Das Wichtigste in Kürze. Das Zeichen <span class="reg">registriert</span> bedeutet, dass es die Funktion nur in der registrierten Version gibt.</p>
+  <nav aria-label="Inhalt"><strong>Inhalt</strong>
+  <ol>
+    <li><a href="#de-start">Erste Schritte</a></li>
+    <li><a href="#de-panes">Zwei Bereiche</a></li>
+    <li><a href="#de-upload">Dateien vom PC hochladen</a></li>
+    <li><a href="#de-link">Per Link hochladen</a></li>
+    <li><a href="#de-servers">Zwischen Servern</a></li>
+    <li><a href="#de-queue">Die Warteschlange</a></li>
+    <li><a href="#de-notes">Besonderheiten der Server</a></li>
+    <li><a href="#de-images">Bilder</a></li>
+    <li><a href="#de-help">Wenn etwas nicht klappt</a></li>
+  </ol></nav>
+  <section id="de-start">
+    <h2>Erste Schritte</h2>
+    <p>Beim ersten Start öffnen sich die Einstellungen. Trage nur die Schlüssel der Server ein, die du benutzt, und wähle Design und Sprache. Später öffnet <span class="keys"><kbd>Strg</kbd> + <kbd>,</kbd></span> dasselbe Fenster.</p>
+    <div class="scroll"><table class="three">
+      <tr><th>Server</th><th>Was du brauchst</th><th>Wo du es bekommst</th></tr>
+      <tr><td>K2S, FileBoom <span class="reg">registriert</span>, TezFiles <span class="reg">registriert</span></td><td>ein API-Token für alle drei</td><td><a href="https://workspace.moneyplatform.biz/tools/api">workspace.moneyplatform.biz/tools/api</a></td></tr>
+      <tr><td>Florenfile</td><td>FTP-Login und Passwort, dieselben wie auf der Website</td><td><a href="https://florenfile.com/?op=upload">florenfile.com</a></td></tr>
+      <tr><td>Pixeldrain</td><td>API-Schlüssel</td><td><a href="https://pixeldrain.com/user/api_keys">pixeldrain.com/user/api_keys</a></td></tr>
+      <tr><td>Gofile</td><td>Account token</td><td><a href="https://gofile.io/myprofile">gofile.io/myprofile</a></td></tr>
+      <tr><td>Buzzheavier</td><td>Account ID. Bewahre sie gut auf: Sie ist Login und Passwort zugleich und lässt sich nicht wiederherstellen</td><td><a href="https://buzzheavier.com/login">buzzheavier.com/login</a></td></tr>
+      <tr><td>imagetwist (Bilder)</td><td>API-Schlüssel</td><td><a href="https://imagetwist.com/api">imagetwist.com/api</a></td></tr>
+    </table></div>
+    <p>Schlüssel und Passwörter liegen im Passwortspeicher deines Systems und werden nur an die zugehörigen Server gesendet. Entferne das Häkchen bei einem Server, den du nicht brauchst, und er verschwindet aus dem Programm.</p>
+  </section>
+  <section id="de-panes">
+    <h2>Zwei Bereiche</h2>
+    <p>Wähle über jedem Bereich einen Server oder „Lokales Laufwerk“. Der Rest funktioniert wie in einem Commander: Du kopierst von einem Bereich in den anderen.</p>
+    <p>Der <strong>Rahmen</strong> zeigt, wo der Cursor steht. <strong>Farbig gefüllte Zeilen</strong> sind ausgewählt. Ist nichts ausgewählt, gilt die Aktion für die Datei im Rahmen.</p>
+    <div class="scroll"><table>
+      <tr><th>Taste</th><th>Was sie macht</th></tr>
+      <tr><td><kbd>F5</kbd></td><td>in den anderen Bereich kopieren</td></tr>
+      <tr><td><kbd>F6</kbd></td><td>in den anderen Bereich verschieben</td></tr>
+      <tr><td><kbd>F2</kbd></td><td>umbenennen</td></tr>
+      <tr><td><kbd>F7</kbd></td><td>neuer Ordner</td></tr>
+      <tr><td><kbd>Entf</kbd></td><td>löschen</td></tr>
+      <tr><td><kbd>F4</kbd></td><td>beide Bereiche aktualisieren</td></tr>
+      <tr><td><kbd>Tab</kbd></td><td>in den anderen Bereich wechseln</td></tr>
+      <tr><td><kbd>Enter</kbd> / <kbd>Rücktaste</kbd></td><td>Ordner öffnen / eine Ebene höher</td></tr>
+      <tr><td><kbd>Einfg</kbd></td><td>auswählen oder abwählen und eine Zeile weiter</td></tr>
+      <tr><td><kbd>Leertaste</kbd></td><td>auswählen oder abwählen, ohne weiterzugehen</td></tr>
+      <tr><td><kbd>Umschalt</kbd> + Pfeiltasten</td><td>mehrere Zeilen auswählen</td></tr>
+      <tr><td><kbd>*</kbd></td><td>Auswahl umkehren (ist nichts ausgewählt, wird alles ausgewählt)</td></tr>
+      <tr><td><kbd>+</kbd></td><td>nach Maske auswählen, zum Beispiel *.rar</td></tr>
+      <tr><td><span class="keys"><kbd>Strg</kbd> + <kbd>U</kbd></span></td><td>Fenster „Hochladen“</td></tr>
+      <tr><td><kbd>F1</kbd></td><td>diese Seite</td></tr>
+    </table></div>
+    <p><strong>Maus:</strong> Ein Klick setzt den Rahmen, <kbd>Strg</kbd> + Klick nimmt eine Datei in die Auswahl auf, <kbd>Umschalt</kbd> + Klick wählt alles vom Rahmen bis zum Klick aus. Ein Klick außerhalb der Auswahl hebt sie auf.</p>
+    <p><strong>Ziehen</strong> in den anderen Bereich kopiert, mit <kbd>Umschalt</kbd> wird verschoben. Auch aus dem Dateimanager kannst du Dateien hineinziehen. Alle Aktionen gibt es auch im Rechtsklickmenü.</p>
+    <p><strong>Die Suche</strong> über dem Bereich durchsucht alle Ordner auf einmal. <kbd>Enter</kbd> springt zur gefundenen Datei, <span class="keys"><kbd>Umschalt</kbd> + <kbd>Enter</kbd></span> listet alle Ergebnisse auf.</p>
+  </section>
+  <section id="de-upload">
+    <h2>Dateien vom PC hochladen</h2>
+    <p><strong>Am schnellsten:</strong> links einen Ordner auf der Festplatte öffnen, rechts einen Ordner auf dem Server, Dateien auswählen und <kbd>F5</kbd> drücken.</p>
+    <p><strong>Auf mehrere Server gleichzeitig:</strong> Dateien auswählen, „Hochladen...“ (<span class="keys"><kbd>Strg</kbd> + <kbd>U</kbd></span>) drücken, Server ankreuzen und Ordner wählen.</p>
+    <p>Sind mehrere von K2S, FileBoom und TezFiles dabei, wird die Datei nur einmal vom PC hochgeladen. Auf den anderen erscheint sie als Klon, ohne zweiten Upload <span class="reg">registriert</span>. Auf welchen davon vom PC hochgeladen wird, legst du unter Einstellungen → Allgemein fest.</p>
+  </section>
+  <section id="de-link">
+    <h2>Per Link hochladen <span class="reg">registriert</span></h2>
+    <p>Kopiere einen Link, drücke <span class="keys"><kbd>Strg</kbd> + <kbd>U</kbd></span> und wähle die Server. Das Programm lädt die Datei auf deinen PC, lädt sie weiter hoch und räumt hinter sich auf.</p>
+    <p>Möglich sind Links von Gofile, Pixeldrain, Workupload, Buzzheavier, K2S, FileBoom und TezFiles. Bei einem Gofile-Ordner oder einer Pixeldrain-Liste kannst du mit „Dateien auswählen...“ die gewünschten ankreuzen.</p>
+    <ul>
+      <li>Für Links von K2S, FileBoom und TezFiles brauchst du Premium auf dem jeweiligen Server.</li>
+      <li>Zeigt Buzzheavier eine Cloudflare-Prüfung, kopiere auf der Website den Link neben der Download-Schaltfläche (https://ts.bzzhr.to/d/...) und füge ihn ein.</li>
+      <li>Die Datei belegt vorübergehend Speicherplatz. Den Ordner dafür änderst du unter Einstellungen → Allgemein → „Temporärer Ordner“.</li>
+    </ul>
+  </section>
+  <section id="de-servers">
+    <h2>Zwischen Servern</h2>
+    <p><strong>Innerhalb eines Servers</strong> verschiebt <kbd>F6</kbd> Dateien ohne Download.</p>
+    <p><strong>Zwischen verschiedenen Servern</strong> <span class="reg">registriert</span> kopiert <kbd>F5</kbd>. Zwischen K2S, FileBoom und TezFiles ist das ein sofortiger Klon, und dort funktioniert auch <kbd>F6</kbd>. Bei allen anderen Servern läuft die Datei über deinen PC, deshalb geht nur Kopieren.</p>
+    <p><strong>Links:</strong> Dateien auswählen und „Direktlinks“ drücken. <strong>Zugriff</strong> (öffentlich oder nur Premium) änderst du bei K2S, FileBoom und TezFiles mit „Zugriff...“.</p>
+    <p><strong>Auf die Festplatte herunterladen</strong> mit <kbd>F5</kbd> geht von Florenfile, Pixeldrain, Gofile und Buzzheavier.</p>
+  </section>
+  <section id="de-queue">
+    <h2>Die Warteschlange</h2>
+    <p>Alle Übertragungen stehen unten im Fenster. Per Rechtsklick auf eine Zeile kannst du sie neu starten, wiederholen oder abbrechen und Link oder Status kopieren.</p>
+    <ul>
+      <li><strong>„Gleichzeitig“</strong> legt fest, wie viele Dateien zugleich laufen, von 1 bis 5. Der Rest steht „In der Warteschlange“. In der kostenlosen Version läuft pro Server eine Datei.</li>
+      <li><strong>„Neu starten“</strong> lädt nichts doppelt herunter: Ein Download per Link läuft an derselben Stelle weiter, und eine Datei, die schon auf dem PC liegt, wird ohne neuen Download hochgeladen.</li>
+      <li><strong>Verbindungsabbruch</strong> <span class="reg">registriert</span>: Das Programm versucht es selbst erneut, bis zu 10 Mal.</li>
+      <li><strong>„Auto-Neustart bei Geschwindigkeit <“</strong> <span class="reg">registriert</span>: Ein langsamer Upload wird automatisch neu gestartet, bis zu 3 Mal. Der vierte Versuch ist der letzte und läuft bis zum Ende, auch wenn er langsam ist. Danach kannst du ihn von Hand neu starten.</li>
+      <li><strong>Warten auf den Hash</strong> nach einer großen Datei ist normal: Der Server verarbeitet sie noch, danach erscheint der Klon.</li>
+      <li><strong>Schließe das Programm nicht</strong>, solange Übertragungen laufen: Die Warteschlange bleibt nach dem Schließen nicht erhalten.</li>
+    </ul>
+  </section>
+  <section id="de-notes">
+    <h2>Besonderheiten der Server</h2>
+    <ul>
+      <li><strong>Florenfile:</strong> Per FTP lassen sich Dateien dort nicht in Unterordner verschieben und in Unterordnern nicht umbenennen. Umbenennen geht nur im Hauptordner. Zugriff und öffentliche Links gibt es auf der Website.</li>
+      <li><strong>Pixeldrain:</strong> Die kostenlose Version zeigt „Meine Dateien“. Das Dateisystem mit Ordnern <span class="reg">registriert</span> braucht zusätzlich ein Pixeldrain-Abo.</li>
+      <li><strong>Gofile:</strong> Ohne Gofile Premium siehst du nur, was über das Programm auf diesem PC hochgeladen wurde. Mit Gofile Premium siehst du alle Ordner <span class="reg">registriert</span>. Dateien, die in den Hauptordner hochgeladen werden, landen im Ordner FileFerry.</li>
+      <li><strong>Buzzheavier:</strong> Dauerhaft gespeichert wird nur eine kleine kostenlose Menge, andere Dateien sind temporär. Zwei Dateien mit gleichem Namen in einem Ordner sind nicht möglich: Ist der Name vergeben, schlägt das Programm einen neuen vor, oder du brichst ab.</li>
+    </ul>
+    <p>Die Registrierung von FileFerry enthält kein Premium bei den Servern selbst: Das kaufst du separat auf deren Websites.</p>
+  </section>
+  <section id="de-images">
+    <h2>Bilder</h2>
+    <p>Der Tab Images lädt Bilder zu imagetwist oder gifyu hoch. Für imagetwist bekommst du fertigen BBCode mit Vorschaubild, für gifyu einen direkten Link.</p>
+    <p>Ein Doppelklick kopiert den Link. Dateinamen dürfen nur lateinische Buchstaben und Ziffern enthalten. Kostenlos: bis zu 5 Bilder auf einmal; ganze Ordner und ohne Limit: <span class="reg">registriert</span>.</p>
+  </section>
+  <section id="de-help">
+    <h2>Wenn etwas nicht klappt</h2>
+    <ul>
+      <li>Fahre mit der Maus über eine Zeile in der Warteschlange: Der Tooltip zeigt den vollständigen Fehlertext.</li>
+      <li>Ein Server lässt dich nicht rein? Prüfe den Schlüssel in den Einstellungen. Dort findest du auch „Woher bekomme ich Schlüssel und Logins?“.</li>
+      <li>„Fehlerbericht...“ in der Symbolleiste sammelt ein Protokoll ohne Schlüssel und Passwörter und bereitet eine E-Mail vor.</li>
+    </ul>
+    <p>Oder schreib einfach an <a href="mailto:fileferryapp@gmail.com">fileferryapp@gmail.com</a>.</p>
+  </section>
+</article>
+<article id="uk" lang="uk" hidden>
+  <h1>Як користуватись FileFerry</h1>
+  <p class="lead">Коротко про головне. Позначка <span class="reg">зареєстрована</span> означає, що функція є лише в зареєстрованій версії.</p>
+  <nav aria-label="Зміст"><strong>Зміст</strong>
+  <ol>
+    <li><a href="#uk-start">Початок</a></li>
+    <li><a href="#uk-panes">Дві панелі</a></li>
+    <li><a href="#uk-upload">Залити файли з ПК</a></li>
+    <li><a href="#uk-link">Залити за посиланням</a></li>
+    <li><a href="#uk-servers">Між серверами</a></li>
+    <li><a href="#uk-queue">Черга</a></li>
+    <li><a href="#uk-notes">Особливості серверів</a></li>
+    <li><a href="#uk-images">Зображення</a></li>
+    <li><a href="#uk-help">Якщо щось не так</a></li>
+  </ol></nav>
+  <section id="uk-start">
+    <h2>Початок</h2>
+    <p>При першому запуску відкриються Налаштування. Впиши ключі лише тих серверів, якими користуєшся, і вибери тему й мову. Пізніше це саме вікно відкриває <span class="keys"><kbd>Ctrl</kbd> + <kbd>,</kbd></span>.</p>
+    <div class="scroll"><table class="three">
+      <tr><th>Сервер</th><th>Що потрібно</th><th>Де взяти</th></tr>
+      <tr><td>K2S, FileBoom <span class="reg">зареєстрована</span>, TezFiles <span class="reg">зареєстрована</span></td><td>один токен API на всі три</td><td><a href="https://workspace.moneyplatform.biz/tools/api">workspace.moneyplatform.biz/tools/api</a></td></tr>
+      <tr><td>Florenfile</td><td>логін і пароль FTP, ті самі, що на сайті</td><td><a href="https://florenfile.com/?op=upload">florenfile.com</a></td></tr>
+      <tr><td>Pixeldrain</td><td>ключ API</td><td><a href="https://pixeldrain.com/user/api_keys">pixeldrain.com/user/api_keys</a></td></tr>
+      <tr><td>Gofile</td><td>Account token</td><td><a href="https://gofile.io/myprofile">gofile.io/myprofile</a></td></tr>
+      <tr><td>Buzzheavier</td><td>Account ID. Збережи його: це і логін, і пароль, а втрачений не відновлюють</td><td><a href="https://buzzheavier.com/login">buzzheavier.com/login</a></td></tr>
+      <tr><td>imagetwist (зображення)</td><td>ключ API</td><td><a href="https://imagetwist.com/api">imagetwist.com/api</a></td></tr>
+    </table></div>
+    <p>Ключі й паролі лежать у системному сховищі паролів і надсилаються лише на свої сервери. Сервер, який не потрібен, можна вимкнути галочкою, і він зникне з програми.</p>
+  </section>
+  <section id="uk-panes">
+    <h2>Дві панелі</h2>
+    <p>Над кожною панеллю вибери сервер або «Локальний диск». Далі все як у командері: з однієї панелі копіюєш в іншу.</p>
+    <p><strong>Рамка</strong> показує, де курсор. <strong>Заливка</strong> показує, що виділено. Якщо нічого не виділено, дії беруть файл у рамці.</p>
+    <div class="scroll"><table>
+      <tr><th>Клавіша</th><th>Що робить</th></tr>
+      <tr><td><kbd>F5</kbd></td><td>копіювати в іншу панель</td></tr>
+      <tr><td><kbd>F6</kbd></td><td>перемістити в іншу панель</td></tr>
+      <tr><td><kbd>F2</kbd></td><td>перейменувати</td></tr>
+      <tr><td><kbd>F7</kbd></td><td>нова тека</td></tr>
+      <tr><td><kbd>Delete</kbd></td><td>видалити</td></tr>
+      <tr><td><kbd>F4</kbd></td><td>оновити обидві панелі</td></tr>
+      <tr><td><kbd>Tab</kbd></td><td>перейти в іншу панель</td></tr>
+      <tr><td><kbd>Enter</kbd> / <kbd>Backspace</kbd></td><td>відкрити теку / на рівень вище</td></tr>
+      <tr><td><kbd>Insert</kbd></td><td>виділити або зняти й перейти нижче</td></tr>
+      <tr><td><kbd>Пробіл</kbd></td><td>виділити або зняти, лишаючись на місці</td></tr>
+      <tr><td><kbd>Shift</kbd> + стрілки</td><td>виділити підряд</td></tr>
+      <tr><td><kbd>*</kbd></td><td>інвертувати виділення (якщо нічого не виділено, виділить усе)</td></tr>
+      <tr><td><kbd>+</kbd></td><td>виділити за маскою, наприклад *.rar</td></tr>
+      <tr><td><span class="keys"><kbd>Ctrl</kbd> + <kbd>U</kbd></span></td><td>вікно «Вивантажити»</td></tr>
+      <tr><td><kbd>F1</kbd></td><td>ця сторінка</td></tr>
+    </table></div>
+    <p><strong>Мишкою:</strong> клік ставить рамку, <kbd>Ctrl</kbd> + клік додає файл до виділення, <kbd>Shift</kbd> + клік виділяє все від рамки до кліку. Клік за межами виділення знімає його.</p>
+    <p><strong>Перетягування</strong> в іншу панель копіює, з <kbd>Shift</kbd> переміщує. Файли можна кидати і з провідника. Усі дії є також у меню правої кнопки.</p>
+    <p><strong>Пошук</strong> над панеллю шукає в усіх теках одразу. <kbd>Enter</kbd> переходить до знайденого файлу, <span class="keys"><kbd>Shift</kbd> + <kbd>Enter</kbd></span> показує всі результати списком.</p>
+  </section>
+  <section id="uk-upload">
+    <h2>Залити файли з ПК</h2>
+    <p><strong>Найшвидше:</strong> відкрий ліворуч теку на диску, праворуч теку на сервері, виділи файли й натисни <kbd>F5</kbd>.</p>
+    <p><strong>На кілька серверів одразу:</strong> виділи файли, натисни «Вивантажити...» (<span class="keys"><kbd>Ctrl</kbd> + <kbd>U</kbd></span>), познач сервери, вибери теки.</p>
+    <p>Якщо серед них є кілька з трійки K2S, FileBoom і TezFiles, файл заливається з ПК лише раз. На решті він з'являється як клон, без повторної заливки <span class="reg">зареєстрована</span>. На який із них лити з ПК, вибираєш у Налаштування → Загальне.</p>
+  </section>
+  <section id="uk-link">
+    <h2>Залити за посиланням <span class="reg">зареєстрована</span></h2>
+    <p>Скопіюй посилання, натисни <span class="keys"><kbd>Ctrl</kbd> + <kbd>U</kbd></span> і вибери сервери. Програма скачає файл на ПК, заллє його далі й прибере за собою.</p>
+    <p>Підходять посилання Gofile, Pixeldrain, Workupload, Buzzheavier, K2S, FileBoom і TezFiles. Для теки Gofile чи списку Pixeldrain кнопка «Вибрати файли...» дає позначити потрібні.</p>
+    <ul>
+      <li>Для посилань K2S, FileBoom і TezFiles потрібен преміум на тому сервері.</li>
+      <li>Якщо Buzzheavier показав перевірку Cloudflare, скопіюй на його сайті посилання поряд із кнопкою завантаження (https://ts.bzzhr.to/d/...) і встав його.</li>
+      <li>Файл тимчасово займає місце на диску. Теку для цього можна змінити: Налаштування → Загальне → «Тимчасова тека».</li>
+    </ul>
+  </section>
+  <section id="uk-servers">
+    <h2>Між серверами</h2>
+    <p><strong>У межах одного сервера</strong> файли переміщує <kbd>F6</kbd>, без скачування.</p>
+    <p><strong>Між різними серверами</strong> <span class="reg">зареєстрована</span> копіює <kbd>F5</kbd>. Між K2S, FileBoom і TezFiles це миттєвий клон, і там працює також <kbd>F6</kbd>. Для решти серверів файл іде через твій ПК, тож між ними можна лише копіювати.</p>
+    <p><strong>Посилання:</strong> виділи файли й натисни «Прямі посилання». <strong>Доступ</strong> (публічний чи лише для преміуму) на K2S, FileBoom і TezFiles міняє кнопка «Доступ...».</p>
+    <p><strong>Скачати на диск</strong> через <kbd>F5</kbd> можна з Florenfile, Pixeldrain, Gofile і Buzzheavier.</p>
+  </section>
+  <section id="uk-queue">
+    <h2>Черга</h2>
+    <p>Усі заливки видно внизу вікна. Права кнопка на рядку: перезапустити, повторити, скасувати, скопіювати посилання чи статус.</p>
+    <ul>
+      <li><strong>«Одночасно»</strong> задає, скільки файлів іде разом, від 1 до 5. Решта чекає «У черзі». У безкоштовній версії на кожен сервер іде по одному файлу.</li>
+      <li><strong>«Перезапустити»</strong> не качає зайвого: скачування за посиланням продовжиться з того ж місця, а вже скачаний файл заллється без нового скачування.</li>
+      <li><strong>Обрив інтернету</strong> <span class="reg">зареєстрована</span>: програма сама пробує знову, до 10 разів.</li>
+      <li><strong>«Авто-рестарт при швидкості <»</strong> <span class="reg">зареєстрована</span>: повільна заливка перезапускається сама, до 3 разів. Четверта спроба остання і йде до кінця, хоч би й повільно. Далі можна перезапустити вручну.</li>
+      <li><strong>Очікування хешу</strong> після великого файлу — це нормально: сервер ще обробляє файл, клон з'явиться після цього.</li>
+      <li><strong>Не закривай програму</strong>, поки йдуть заливки: черга після закриття не зберігається.</li>
+    </ul>
+  </section>
+  <section id="uk-notes">
+    <h2>Особливості серверів</h2>
+    <ul>
+      <li><strong>Florenfile:</strong> FTP цього сервера не вміє переміщувати файли в підтеки й перейменовувати їх там. Перейменовувати можна лише в корені. Доступ і публічні посилання беруться на сайті.</li>
+      <li><strong>Pixeldrain:</strong> у безкоштовній версії видно «Мої файли». Файлова система з теками <span class="reg">зареєстрована</span> потребує ще й підписки Pixeldrain.</li>
+      <li><strong>Gofile:</strong> без Gofile Premium видно лише те, що залито через програму на цьому ПК. З Gofile Premium видно всі теки <span class="reg">зареєстрована</span>. Файли, залиті в корінь, ідуть у теку FileFerry.</li>
+      <li><strong>Buzzheavier:</strong> безстроково зберігає лише невеликий безкоштовний обсяг, решта файлів тимчасові. Двох файлів з однаковою назвою в теці бути не може: якщо назва зайнята, програма запропонує нову або дасть перервати.</li>
+    </ul>
+    <p>Реєстрація FileFerry не дає преміуму на самих серверах: він купується окремо на їхніх сайтах.</p>
+  </section>
+  <section id="uk-images">
+    <h2>Зображення</h2>
+    <p>Вкладка Images заливає картинки на imagetwist або gifyu. Для imagetwist програма дає готовий BBCode з мініатюрою, для gifyu пряме посилання.</p>
+    <p>Подвійний клік копіює посилання. У назвах файлів мають бути лише латинські літери й цифри. Безкоштовно до 5 зображень за раз, цілі теки й без ліміту <span class="reg">зареєстрована</span>.</p>
+  </section>
+  <section id="uk-help">
+    <h2>Якщо щось не так</h2>
+    <ul>
+      <li>Наведи курсор на рядок у черзі: повний текст помилки з'явиться у підказці.</li>
+      <li>Сервер не пускає? Перевір ключ у Налаштуваннях. Посилання «Де взяти ключі й логіни?» там же.</li>
+      <li>«Звіт про помилку...» на панелі інструментів збере журнал без ключів і паролів та підготує лист.</li>
+    </ul>
+    <p>Або просто напиши: <a href="mailto:fileferryapp@gmail.com">fileferryapp@gmail.com</a>.</p>
+  </section>
+</article>
+</div>
+<script>
+const NAMES = { en: "English", de: "Deutsch", uk: "Українська" };
+function fromHash() { const m = /^#(en|de|uk)(-|$)/.exec(location.hash); return m && m[1]; }
+// З програми приходять із ?lang=…; інакше мова, вибрана на сайті, або мова браузера.
+function pickLang() {
+  const wanted = fromHash() || new URLSearchParams(location.search).get("lang") || localStorage.getItem("ff-lang");
+  if (NAMES[wanted]) return wanted;
+  for (const l of navigator.languages || []) { const c = l.slice(0, 2).toLowerCase(); if (NAMES[c]) return c; }
+  return "en";
+}
+function render(lang) {
+  document.documentElement.lang = lang;
+  for (const code in NAMES) document.getElementById(code).hidden = code !== lang;
+  document.querySelectorAll("#langs button").forEach(b => b.classList.toggle("on", b.dataset.lang === lang));
+}
+for (const [code, name] of Object.entries(NAMES)) {
+  const b = document.createElement("button");
+  b.textContent = name; b.dataset.lang = code;
+  b.onclick = () => {
+    localStorage.setItem("ff-lang", code);
+    history.replaceState(null, "", location.pathname);
+    render(code);
+  };
+  document.getElementById("langs").appendChild(b);
+}
+render(pickLang());
+if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+addEventListener("hashchange", () => { const l = fromHash(); if (l) render(l); });
+</script>
+</body>
+</html>

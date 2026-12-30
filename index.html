@@ -46,6 +46,7 @@
   a { color: var(--accent); }
   .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
   header { display: flex; justify-content: flex-end; padding: 14px 0; }
+  .manual { margin-right: 10px; padding: 4px 0; }
   .langs button {
     background: none; border: 1px solid var(--line); color: var(--muted); border-radius: 6px;
     padding: 4px 10px; margin-left: 6px; cursor: pointer; font: inherit; font-size: 14px;
@@ -88,7 +89,7 @@
 </head>
 <body>
 <div class="wrap">
-  <header><div class="langs" id="langs"></div></header>
+  <header><a class="manual" href="manual.html" data-t="manual">Manual</a><div class="langs" id="langs"></div></header>
 
   <div class="hero">
     <img src="icon.png" alt="FileFerry icon" width="128" height="128">
@@ -183,6 +184,7 @@ const T = {
     intro_title: "Filehoster-Uploader für Windows und Linux",
     intro: "FileFerry ist ein Desktop-Uploader und Dateimanager für Filehoster. Er arbeitet über API und FTP mit deinen Konten bei Keep2Share (K2S), FileBoom, TezFiles, Pixeldrain und Florenfile: Dateien und ganze Ordner gleichzeitig zu mehreren Filehostern hochladen, Upload per Link, Dateien zwischen Servern kopieren und verschieben, Ordner, Links und Zugriff in einem Fenster verwalten. Es gibt eine kostenlose und eine registrierte Version.",
     soon: "Weitere Filehoster sind für die nächsten Updates geplant: Gofile, Buzzheavier und andere beliebte Server. Fehlt dir einer? Schreib uns.",
+    manual: "Anleitung",
     tagline: "Dateien auf Filehostern hochladen, kopieren und verwalten",
     dl_win: "Für Windows herunterladen", dl_win_note: "Installationsprogramm, Windows 10/11",
     dl_linux: "Für Linux herunterladen", dl_linux_note: "tar.gz, x86-64",
@@ -212,6 +214,7 @@ const T = {
     intro_title: "Заливка на файлообмінники для Windows і Linux",
     intro: "FileFerry — програма для заливки файлів і менеджер файлів для файлообмінників. Працює з твоїми акаунтами Keep2Share (K2S), FileBoom, TezFiles, Pixeldrain і Florenfile через API та FTP: заливка файлів і цілих тек одразу на кілька файлообмінників, заливка за посиланням, копіювання й переміщення між серверами, теки, посилання й доступ в одному вікні. Є безкоштовна і зареєстрована версія.",
     soon: "У наступних оновленнях плануються нові файлообмінники: Gofile, Buzzheavier та інші популярні сервери. Бракує твого? Напиши нам.",
+    manual: "Як користуватись",
     tagline: "Заливка, копіювання й керування файлами на файлообмінниках",
     dl_win: "Завантажити для Windows", dl_win_note: "Інсталятор, Windows 10/11",
     dl_linux: "Завантажити для Linux", dl_linux_note: "tar.gz, x86-64",

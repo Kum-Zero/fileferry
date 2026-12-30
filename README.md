@@ -2,7 +2,7 @@
 
 FileFerry is a desktop uploader and two-pane file manager for file hosts: **Keep2Share (K2S)**, **FileBoom**, **TezFiles**, **Pixeldrain** and **Florenfile**. Windows 10/11 and Linux.
 
-**Download and description: https://kum-zero.github.io/fileferry/** · [Latest release](https://github.com/Kum-Zero/fileferry/releases/latest)
+**Download and description: https://kum-zero.github.io/fileferry/** · [Manual](https://kum-zero.github.io/fileferry/manual.html) · [Latest release](https://github.com/Kum-Zero/fileferry/releases/latest)
 
 ![Uploading two files to Keep2Share, FileBoom, TezFiles and Pixeldrain at once](screenshots/demo.gif)
 
