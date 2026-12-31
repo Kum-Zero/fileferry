@@ -242,7 +242,19 @@ const T = {
   }
 };
 const NAMES = { en: "English", de: "Deutsch", uk: "Українська" };  // англійська першою, далі за англійською назвою
-let release = null;
+// Останній реліз «про запас»: GitHub API дає лише 60 запитів на годину з однієї IP-адреси.
+// Оновлювати разом із кожним релізом; коли API відповідає, діють його дані.
+let release = {
+  tag_name: "v0.6.0", published_at: "2026-12-21T18:26:09Z",
+  html_url: "https://github.com/Kum-Zero/fileferry/releases/tag/v0.6.0",
+  assets: [
+    { name: "FileFerry-0.6.0-windows-setup.exe",
+      browser_download_url: "https://github.com/Kum-Zero/fileferry/releases/download/v0.6.0/FileFerry-0.6.0-windows-setup.exe",
+      digest: "sha256:99c8bacd7a57919a48fa53cd83c8d5f1c5d5040eec06df7142b204c7140863f2" },
+    { name: "FileFerry-0.6.0-linux.tar.gz",
+      browser_download_url: "https://github.com/Kum-Zero/fileferry/releases/download/v0.6.0/FileFerry-0.6.0-linux.tar.gz" },
+  ],
+};
 
 function readEnglish() {
   document.querySelectorAll("[data-t]").forEach(el => { T.en[el.dataset.t] = el.textContent; });
@@ -273,7 +285,6 @@ function render(lang) {
 }
 
 function showRelease(lang) {
-  if (!release) return;
   const d = new Date(release.published_at).toLocaleDateString(lang === "uk" ? "uk-UA" : lang);
   const line = T[lang].latest.replace("{v}", release.tag_name.replace(/^v/, "")).replace("{d}", d);
   const ver = document.getElementById("ver");
@@ -294,24 +305,24 @@ for (const [code, name] of Object.entries(NAMES)) {
 let current = pickLang();
 render(current);
 
-// Кнопки ведуть прямо на файли останнього релізу; без зв'язку з API — на сторінку релізу.
+// Кнопки ведуть прямо на файли останнього релізу.
+function useRelease(rel) {
+  release = rel;
+  const find = suffix => (rel.assets || []).find(a => a.name.endsWith(suffix));
+  const win = find("-windows-setup.exe") || find("-windows.zip");
+  const linux = find("-linux.tar.gz");
+  if (win) document.getElementById("dl-win").href = win.browser_download_url;
+  if (linux) document.getElementById("dl-linux").href = linux.browser_download_url;
+  // GitHub дає sha256 файлу — звіт VirusTotal саме для цієї версії інсталятора
+  const sha = win && /^sha256:([0-9a-f]{64})$/.exec(win.digest || "");
+  if (sha) document.getElementById("vt-link").href = "https://www.virustotal.com/gui/file/" + sha[1];
+  document.getElementById("vt").hidden = !sha;
+  showRelease(document.documentElement.lang);
+}
+useRelease(release);
 fetch("https://api.github.com/repos/Kum-Zero/fileferry/releases/latest")
   .then(r => r.ok ? r.json() : Promise.reject(r.status))
-  .then(rel => {
-    release = rel;
-    const find = suffix => (rel.assets || []).find(a => a.name.endsWith(suffix));
-    const win = find("-windows-setup.exe") || find("-windows.zip");
-    const linux = find("-linux.tar.gz");
-    if (win) document.getElementById("dl-win").href = win.browser_download_url;
-    // GitHub дає sha256 файлу — звіт VirusTotal саме для цієї версії інсталятора
-    const sha = win && /^sha256:([0-9a-f]{64})$/.exec(win.digest || "");
-    if (sha) {
-      document.getElementById("vt-link").href = "https://www.virustotal.com/gui/file/" + sha[1];
-      document.getElementById("vt").hidden = false;
-    }
-    if (linux) document.getElementById("dl-linux").href = linux.browser_download_url;
-    showRelease(document.documentElement.lang);
-  })
+  .then(useRelease)
   .catch(() => {});
 </script>
 </body>
