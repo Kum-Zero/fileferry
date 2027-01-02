@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FileFerry — uploader and file manager for Keep2Share (K2S), FileBoom, TezFiles, Pixeldrain</title>
-<meta name="description" content="FileFerry is a free desktop uploader and two-pane file manager for file hosts: Keep2Share (K2S), FileBoom, TezFiles, Pixeldrain and Florenfile. Upload files and folders, upload by link, clone between servers. Windows and Linux.">
-<meta name="keywords" content="Keep2Share uploader, K2S uploader, FileBoom uploader, TezFiles uploader, Pixeldrain uploader, Florenfile uploader, file host manager, file hosting uploader, desktop uploader">
+<title>FileFerry — uploader and file manager for Keep2Share (K2S), FileBoom, TezFiles, Gofile, Buzzheavier, Pixeldrain</title>
+<meta name="description" content="FileFerry is a free desktop uploader and two-pane file manager for file hosts: Keep2Share (K2S), FileBoom, TezFiles, Pixeldrain, Gofile, Buzzheavier and Florenfile. Upload files and folders, upload by link, clone between servers. Windows and Linux.">
+<meta name="keywords" content="Keep2Share uploader, K2S uploader, FileBoom uploader, TezFiles uploader, Pixeldrain uploader, Gofile uploader, Buzzheavier uploader, Florenfile uploader, file host manager, file hosting uploader, desktop uploader">
 <meta name="google-site-verification" content="_w-BWkn6anDQ_x7TKjFYC1wB-DF_Zr-iObaFTo7z0_M">
 <link rel="canonical" href="https://kum-zero.github.io/fileferry/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FileFerry">
 <meta property="og:url" content="https://kum-zero.github.io/fileferry/">
-<meta property="og:title" content="FileFerry — uploader for Keep2Share, FileBoom, TezFiles, Pixeldrain">
-<meta property="og:description" content="Desktop uploader and two-pane file manager for Keep2Share, FileBoom, TezFiles, Pixeldrain and Florenfile. Windows and Linux, free version available.">
+<meta property="og:title" content="FileFerry — uploader for Keep2Share, FileBoom, TezFiles, Gofile, Buzzheavier, Pixeldrain">
+<meta property="og:description" content="Desktop uploader and two-pane file manager for Keep2Share, FileBoom, TezFiles, Pixeldrain, Gofile, Buzzheavier and Florenfile. Windows and Linux, free version available.">
 <meta property="og:image" content="https://kum-zero.github.io/fileferry/icon.png">
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">
@@ -20,7 +20,7 @@
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": "FileFerry",
-  "description": "Desktop uploader and two-pane file manager for file hosts: Keep2Share (K2S), FileBoom, TezFiles, Pixeldrain and Florenfile.",
+  "description": "Desktop uploader and two-pane file manager for file hosts: Keep2Share (K2S), FileBoom, TezFiles, Pixeldrain, Gofile, Buzzheavier and Florenfile.",
   "url": "https://kum-zero.github.io/fileferry/",
   "image": "https://kum-zero.github.io/fileferry/icon.png",
   "applicationCategory": "UtilitiesApplication",
@@ -81,6 +81,7 @@
   .buy { margin-top: 18px; color: var(--muted); }
   .intro { margin: 0; max-width: 760px; }
   .soon { margin: 18px 0 0; color: var(--muted); }
+  .unofficial { margin: 24px 0 0; padding: 12px 16px; border: 1px solid var(--accent); border-radius: 8px; }
   h2.lead { font-size: 22px; }
   ol li { margin: 6px 0; }
   footer { border-top: 1px solid var(--line); padding: 22px 0 40px; color: var(--muted); font-size: 14px; }
@@ -105,22 +106,24 @@
     </div>
   </div>
 
+  <p class="unofficial"><strong data-t="unofficial">FileFerry is an unofficial client. It is not affiliated with Keep2Share, MoneyPlatform or any other file host.</strong></p>
+
   <section>
     <h2 class="lead" data-t="intro_title">File host uploader for Windows and Linux</h2>
-    <p class="intro" data-t="intro">FileFerry is a desktop uploader and file manager for file hosts. It works with your Keep2Share (K2S), FileBoom, TezFiles, Pixeldrain and Florenfile accounts through their API and FTP: upload files and whole folders to several file hosts at once, upload by link, copy and move files between servers, and manage folders, links and access in one window. There is a free version and a registered version.</p>
+    <p class="intro" data-t="intro">FileFerry is a desktop uploader and file manager for file hosts. It works with your Keep2Share (K2S), FileBoom, TezFiles, Pixeldrain, Gofile, Buzzheavier and Florenfile accounts through their API and FTP: upload files and whole folders to several file hosts at once, upload by link, copy and move files between servers, and manage folders, links and access in one window. There is a free version and a registered version.</p>
   </section>
 
   <section>
     <h2 data-t="features_title">What it does</h2>
     <div class="grid">
-      <div class="card"><h3 data-t="f1_t">Two panes, like a commander</h3><p data-t="f1">Your PC on one side, your file host account on the other (K2S, FileBoom, TezFiles, Pixeldrain, Florenfile). Copy (F5), move (F6), rename, create folders — with the keyboard.</p></div>
+      <div class="card"><h3 data-t="f1_t">Two panes, like a commander</h3><p data-t="f1">Your PC on one side, your file host account on the other (K2S, FileBoom, TezFiles, Pixeldrain, Gofile, Buzzheavier, Florenfile). Copy (F5), move (F6), rename, create folders — with the keyboard.</p></div>
       <div class="card"><h3 data-t="f2_t">Upload to several servers</h3><p data-t="f2">Upload files and folders from your PC to several servers at once, with a queue, progress and speed.</p></div>
       <div class="card"><h3 data-t="f3_t">Upload by link</h3><p data-t="f3">Paste a Gofile, Pixeldrain, Workupload, Buzzheavier, K2S, FileBoom or TezFiles link — the file goes to your servers through your PC.</p></div>
       <div class="card"><h3 data-t="f4_t">Clone instead of re-uploading</h3><p data-t="f4">A file uploaded to one of K2S / FileBoom / TezFiles appears on the others by hash, without uploading it again.</p></div>
       <div class="card"><h3 data-t="f5_t">Survives a bad connection</h3><p data-t="f5">Automatic retries after a lost connection, restart of slow uploads, fair sharing of your bandwidth.</p></div>
-      <div class="card"><h3 data-t="f6_t">Links, search, images</h3><p data-t="f6">Copy links of finished uploads, instant search across all folders, image upload to imagetwist with BBCode.</p></div>
+      <div class="card"><h3 data-t="f6_t">Links, search, images</h3><p data-t="f6">Copy links of finished uploads, instant search across all folders, image upload to Pixhost, ImgBB, imagetwist and gifyu with BBCode.</p></div>
     </div>
-    <p class="soon" data-t="soon">More file hosts are planned in the next updates: Gofile, Buzzheavier and other popular servers. Missing one you use? Write to us.</p>
+    <p class="soon" data-t="soon">More popular file hosts are planned in the next updates. Missing one you use? Write to us.</p>
   </section>
 
   <section>
@@ -131,26 +134,28 @@
         <div class="price" data-t="free_price">0</div>
         <div class="price-note" data-t="free_note">Without a key</div>
         <ul data-list="free_list">
-      <li>Main servers: K2S, Pixeldrain (“My files”), Florenfile</li>
+      <li>Main servers: K2S, Pixeldrain (“My files”), Gofile, Buzzheavier, Florenfile</li>
       <li>Upload of local files and folders</li>
       <li>One upload per server at a time</li>
       <li>Search, links, access settings, notifications</li>
-      <li>Images: up to 5 at once, one service</li>
+      <li>Images: all services, up to 5 at once</li>
     </ul>
       </div>
       <div class="plan pro">
         <h3 data-t="pro_title">Registered</h3>
         <div class="price">10 USDT</div>
         <div class="price-note" data-t="pro_note">The key has no time limit. Versions released within a year of getting the key stay registered forever. After the year, new versions run as Free until you renew (5 USDT per year, same key). If you don't update, the key keeps working.</div>
+        <div class="price-note" data-t="pro_servers">Registering FileFerry does not give you premium on the servers themselves (Keep2Share, FileBoom, Pixeldrain, etc.): premium is bought separately on their websites.</div>
         <ul data-list="pro_list">
       <li>Everything in Free</li>
       <li>FileBoom and TezFiles as main servers</li>
       <li>Pixeldrain file system with folders (needs a Pixeldrain subscription)</li>
+      <li>All folders of your Gofile account (needs Gofile Premium)</li>
       <li>Upload by link from Gofile, Pixeldrain, Workupload, Buzzheavier, K2S, FileBoom, TezFiles</li>
       <li>Copy and move between servers, clone K2S ↔ FileBoom ↔ TezFiles by hash</li>
       <li>Several uploads per server, speed control and restarts</li>
       <li>Automatic retries after a lost connection</li>
-      <li>Images: no limits, whole folders, several services</li>
+      <li>Images: any number at once, delete after upload</li>
       <li>One key — 2 PCs</li>
     </ul>
       </div>
@@ -165,7 +170,7 @@
       <li>If Windows shows “Windows protected your PC”, click “More info” → “Run anyway”: the program is not signed with a paid certificate yet.</li>
       <li>Without installing: unpack FileFerry-…-windows.zip anywhere and run FileFerry.exe. Settings are kept in %APPDATA%\FileFerry; put an empty .env file next to FileFerry.exe and everything stays in that folder (portable, e.g. on a USB stick).</li>
       <li>Linux: unpack the tar.gz and run ./FileFerry. install-desktop.sh adds it to the application menu.</li>
-      <li>On first start enter your K2S / FileBoom / TezFiles API token, Pixeldrain API key and/or Florenfile FTP login — the “Where to get keys and logins?” link explains where to find them.</li>
+      <li>On first start enter your K2S / FileBoom / TezFiles API token, Pixeldrain API key, Gofile token, Buzzheavier Account ID and/or Florenfile FTP login — the “Where to get keys and logins?” link explains where to find them.</li>
       <li>The program checks for new versions itself.</li>
     </ol>
   </section>
@@ -173,6 +178,7 @@
   <footer>
     <span data-t="support">Questions and bug reports:</span> <a href="mailto:fileferryapp@gmail.com">fileferryapp@gmail.com</a>
     <br><span data-t="footer_note">Keys and passwords are kept in your system's password store and are sent only to the servers they belong to.</span>
+    <br><a href="LICENSE.txt" data-t="license">License agreement</a>
   </footer>
 </div>
 
@@ -182,8 +188,9 @@ const T = {
   en: { latest: "Latest version {v}, {d}" },
   de: {
     intro_title: "Filehoster-Uploader für Windows und Linux",
-    intro: "FileFerry ist ein Desktop-Uploader und Dateimanager für Filehoster. Er arbeitet über API und FTP mit deinen Konten bei Keep2Share (K2S), FileBoom, TezFiles, Pixeldrain und Florenfile: Dateien und ganze Ordner gleichzeitig zu mehreren Filehostern hochladen, Upload per Link, Dateien zwischen Servern kopieren und verschieben, Ordner, Links und Zugriff in einem Fenster verwalten. Es gibt eine kostenlose und eine registrierte Version.",
-    soon: "Weitere Filehoster sind für die nächsten Updates geplant: Gofile, Buzzheavier und andere beliebte Server. Fehlt dir einer? Schreib uns.",
+    intro: "FileFerry ist ein Desktop-Uploader und Dateimanager für Filehoster. Er arbeitet über API und FTP mit deinen Konten bei Keep2Share (K2S), FileBoom, TezFiles, Pixeldrain, Gofile, Buzzheavier und Florenfile: Dateien und ganze Ordner gleichzeitig zu mehreren Filehostern hochladen, Upload per Link, Dateien zwischen Servern kopieren und verschieben, Ordner, Links und Zugriff in einem Fenster verwalten. Es gibt eine kostenlose und eine registrierte Version.",
+    soon: "Weitere beliebte Filehoster sind für die nächsten Updates geplant. Fehlt dir einer? Schreib uns.",
+    unofficial: "FileFerry ist ein inoffizieller Client. Es besteht keine Verbindung zu Keep2Share, MoneyPlatform oder anderen Filehostern.",
     manual: "Anleitung",
     tagline: "Dateien auf Filehostern hochladen, kopieren und verwalten",
     dl_win: "Für Windows herunterladen", dl_win_note: "Installationsprogramm, Windows 10/11",
@@ -192,28 +199,30 @@ const T = {
     vt: "Windows-Installationsprogramm von VirusTotal geprüft",
     latest: "Neueste Version {v}, {d}",
     features_title: "Was es kann",
-    f1_t: "Zwei Bereiche, wie ein Commander", f1: "Auf der einen Seite dein PC, auf der anderen dein Filehoster-Konto (K2S, FileBoom, TezFiles, Pixeldrain, Florenfile). Kopieren (F5), Verschieben (F6), Umbenennen, Ordner anlegen — per Tastatur.",
+    f1_t: "Zwei Bereiche, wie ein Commander", f1: "Auf der einen Seite dein PC, auf der anderen dein Filehoster-Konto (K2S, FileBoom, TezFiles, Pixeldrain, Gofile, Buzzheavier, Florenfile). Kopieren (F5), Verschieben (F6), Umbenennen, Ordner anlegen — per Tastatur.",
     f2_t: "Auf mehrere Server hochladen", f2: "Dateien und Ordner vom PC gleichzeitig auf mehrere Server hochladen, mit Warteschlange, Fortschritt und Geschwindigkeit.",
     f3_t: "Upload per Link", f3: "Füge einen Link von Gofile, Pixeldrain, Workupload, Buzzheavier, K2S, FileBoom oder TezFiles ein — die Datei gelangt über deinen PC auf deine Server.",
     f4_t: "Klonen statt erneut hochladen", f4: "Eine auf K2S, FileBoom oder TezFiles hochgeladene Datei erscheint per Hash auf den anderen, ohne erneuten Upload.",
     f5_t: "Hält schlechte Verbindungen aus", f5: "Automatische Wiederholungen nach Verbindungsabbruch, Neustart langsamer Uploads, faire Aufteilung der Bandbreite.",
-    f6_t: "Links, Suche, Bilder", f6: "Links fertiger Uploads kopieren, Sofortsuche in allen Ordnern, Bild-Upload zu imagetwist mit BBCode.",
+    f6_t: "Links, Suche, Bilder", f6: "Links fertiger Uploads kopieren, Sofortsuche in allen Ordnern, Bild-Upload zu Pixhost, ImgBB, imagetwist und gifyu mit BBCode.",
     plans_title: "Kostenlos und registriert",
     free_title: "Kostenlos", pro_title: "Registriert",
     free_price: "0", free_note: "Ohne Schlüssel",
-    free_list: ["Hauptserver: K2S, Pixeldrain („Meine Dateien“), Florenfile", "Upload lokaler Dateien und Ordner", "Ein Upload pro Server gleichzeitig", "Suche, Links, Zugriffseinstellungen, Benachrichtigungen", "Bilder: bis zu 5 auf einmal, ein Dienst"],
+    free_list: ["Hauptserver: K2S, Pixeldrain („Meine Dateien“), Gofile, Buzzheavier, Florenfile", "Upload lokaler Dateien und Ordner", "Ein Upload pro Server gleichzeitig", "Suche, Links, Zugriffseinstellungen, Benachrichtigungen", "Bilder: alle Dienste, bis zu 5 auf einmal"],
     pro_note: "Der Schlüssel ist zeitlich unbegrenzt. Versionen, die innerhalb eines Jahres nach Erhalt des Schlüssels erscheinen, bleiben für immer registriert. Nach dem Jahr laufen neue Versionen als kostenlose Version, bis du verlängerst (5 USDT pro Jahr, gleicher Schlüssel). Ohne Updates funktioniert der Schlüssel weiter.",
-    pro_list: ["Alles aus der kostenlosen Version", "FileBoom und TezFiles als Hauptserver", "Pixeldrain-Dateisystem mit Ordnern (benötigt ein Pixeldrain-Abo)", "Upload per Link von Gofile, Pixeldrain, Workupload, Buzzheavier, K2S, FileBoom, TezFiles", "Kopieren und Verschieben zwischen Servern, Klon K2S ↔ FileBoom ↔ TezFiles per Hash", "Mehrere Uploads pro Server, Geschwindigkeitskontrolle und Neustarts", "Automatische Wiederholungen nach Verbindungsabbruch", "Bilder: ohne Limits, ganze Ordner, mehrere Dienste", "Ein Schlüssel — 2 PCs"],
+    pro_servers: "Die Registrierung von FileFerry enthält kein Premium bei den Servern selbst (Keep2Share, FileBoom, Pixeldrain usw.): Premium wird separat auf deren Websites gekauft.",
+    pro_list: ["Alles aus der kostenlosen Version", "FileBoom und TezFiles als Hauptserver", "Pixeldrain-Dateisystem mit Ordnern (benötigt ein Pixeldrain-Abo)", "Alle Ordner deines Gofile-Kontos (benötigt Gofile Premium)", "Upload per Link von Gofile, Pixeldrain, Workupload, Buzzheavier, K2S, FileBoom, TezFiles", "Kopieren und Verschieben zwischen Servern, Klon K2S ↔ FileBoom ↔ TezFiles per Hash", "Mehrere Uploads pro Server, Geschwindigkeitskontrolle und Neustarts", "Automatische Wiederholungen nach Verbindungsabbruch", "Bilder: beliebig viele auf einmal, Löschen nach dem Upload", "Ein Schlüssel — 2 PCs"],
     buy: "So kaufst du: Im Programm Einstellungen → Lizenz → „Registrieren...“ öffnen. In USDT bezahlen (ERC20, BEP20, TRC20, Solana, TON) und die Transaktions-ID senden — der Schlüssel kommt per E-Mail.",
     install_title: "Installation",
-    install_list: ["Windows: FileFerry-…-windows-setup.exe starten. Standardmäßig nur für dich installiert (keine Administratorrechte nötig).", "Zeigt Windows „Der Computer wurde durch Windows geschützt“, klicke auf „Weitere Informationen“ → „Trotzdem ausführen“: Das Programm ist noch nicht mit einem kostenpflichtigen Zertifikat signiert.", "Ohne Installation: FileFerry-…-windows.zip an beliebiger Stelle entpacken und FileFerry.exe starten. Einstellungen liegen in %APPDATA%\\FileFerry; mit einer leeren .env-Datei neben FileFerry.exe bleibt alles in diesem Ordner (portabel, z. B. auf einem USB-Stick).", "Linux: tar.gz entpacken und ./FileFerry starten. install-desktop.sh fügt es dem Anwendungsmenü hinzu.", "Beim ersten Start den K2S-/FileBoom-/TezFiles-API-Token, den Pixeldrain-API-Schlüssel und/oder den Florenfile-FTP-Login eingeben — der Link „Woher bekomme ich Schlüssel und Logins?“ erklärt, wo man sie findet.", "Das Programm prüft selbst auf neue Versionen."],
+    install_list: ["Windows: FileFerry-…-windows-setup.exe starten. Standardmäßig nur für dich installiert (keine Administratorrechte nötig).", "Zeigt Windows „Der Computer wurde durch Windows geschützt“, klicke auf „Weitere Informationen“ → „Trotzdem ausführen“: Das Programm ist noch nicht mit einem kostenpflichtigen Zertifikat signiert.", "Ohne Installation: FileFerry-…-windows.zip an beliebiger Stelle entpacken und FileFerry.exe starten. Einstellungen liegen in %APPDATA%\\FileFerry; mit einer leeren .env-Datei neben FileFerry.exe bleibt alles in diesem Ordner (portabel, z. B. auf einem USB-Stick).", "Linux: tar.gz entpacken und ./FileFerry starten. install-desktop.sh fügt es dem Anwendungsmenü hinzu.", "Beim ersten Start den K2S-/FileBoom-/TezFiles-API-Token, den Pixeldrain-API-Schlüssel, das Gofile-Token, die Buzzheavier-Account-ID und/oder den Florenfile-FTP-Login eingeben — der Link „Woher bekomme ich Schlüssel und Logins?“ erklärt, wo man sie findet.", "Das Programm prüft selbst auf neue Versionen."],
     support: "Fragen und Fehlerberichte:",
-    footer_note: "Schlüssel und Passwörter liegen im Passwortspeicher deines Systems und werden nur an die zugehörigen Server gesendet."
+    license: "Lizenzvereinbarung (Englisch)", footer_note: "Schlüssel und Passwörter liegen im Passwortspeicher deines Systems und werden nur an die zugehörigen Server gesendet."
   },
   uk: {
     intro_title: "Заливка на файлообмінники для Windows і Linux",
-    intro: "FileFerry — програма для заливки файлів і менеджер файлів для файлообмінників. Працює з твоїми акаунтами Keep2Share (K2S), FileBoom, TezFiles, Pixeldrain і Florenfile через API та FTP: заливка файлів і цілих тек одразу на кілька файлообмінників, заливка за посиланням, копіювання й переміщення між серверами, теки, посилання й доступ в одному вікні. Є безкоштовна і зареєстрована версія.",
-    soon: "У наступних оновленнях плануються нові файлообмінники: Gofile, Buzzheavier та інші популярні сервери. Бракує твого? Напиши нам.",
+    intro: "FileFerry — програма для заливки файлів і менеджер файлів для файлообмінників. Працює з твоїми акаунтами Keep2Share (K2S), FileBoom, TezFiles, Pixeldrain, Gofile, Buzzheavier і Florenfile через API та FTP: заливка файлів і цілих тек одразу на кілька файлообмінників, заливка за посиланням, копіювання й переміщення між серверами, теки, посилання й доступ в одному вікні. Є безкоштовна і зареєстрована версія.",
+    soon: "У наступних оновленнях плануються й інші популярні файлообмінники. Бракує твого? Напиши нам.",
+    unofficial: "FileFerry — неофіційний клієнт. Він не пов'язаний з Keep2Share, MoneyPlatform чи будь-яким іншим файлообмінником.",
     manual: "Як користуватись",
     tagline: "Заливка, копіювання й керування файлами на файлообмінниках",
     dl_win: "Завантажити для Windows", dl_win_note: "Інсталятор, Windows 10/11",
@@ -222,37 +231,38 @@ const T = {
     vt: "Інсталятор для Windows перевірено VirusTotal",
     latest: "Остання версія {v}, {d}",
     features_title: "Що вміє",
-    f1_t: "Дві панелі, як у командері", f1: "З одного боку твій ПК, з іншого — акаунт файлообмінника (K2S, FileBoom, TezFiles, Pixeldrain, Florenfile). Копіювання (F5), переміщення (F6), перейменування, нові теки — з клавіатури.",
+    f1_t: "Дві панелі, як у командері", f1: "З одного боку твій ПК, з іншого — акаунт файлообмінника (K2S, FileBoom, TezFiles, Pixeldrain, Gofile, Buzzheavier, Florenfile). Копіювання (F5), переміщення (F6), перейменування, нові теки — з клавіатури.",
     f2_t: "Заливка на кілька серверів", f2: "Файли й теки з ПК одразу на кілька серверів, з чергою, прогресом і швидкістю.",
     f3_t: "Заливка за посиланням", f3: "Встав посилання Gofile, Pixeldrain, Workupload, Buzzheavier, K2S, FileBoom чи TezFiles — файл піде на твої сервери через ПК.",
     f4_t: "Клон замість повторної заливки", f4: "Файл, залитий на K2S, FileBoom чи TezFiles, з'являється на інших по хешу, без повторної заливки.",
     f5_t: "Не боїться поганого зв'язку", f5: "Автоповтори після обриву, перезапуск повільних заливок, чесний поділ каналу.",
-    f6_t: "Посилання, пошук, картинки", f6: "Копіювання посилань готових заливок, миттєвий пошук по всіх теках, заливка зображень на imagetwist з BBCode.",
+    f6_t: "Посилання, пошук, картинки", f6: "Копіювання посилань готових заливок, миттєвий пошук по всіх теках, заливка зображень на Pixhost, ImgBB, imagetwist і gifyu з BBCode.",
     plans_title: "Безкоштовна і зареєстрована версія",
     free_title: "Безкоштовна", pro_title: "Зареєстрована",
     free_price: "0", free_note: "Без ключа",
-    free_list: ["Основні сервери: K2S, Pixeldrain («Мої файли»), Florenfile", "Заливка локальних файлів і тек", "Одна заливка на сервер одночасно", "Пошук, посилання, доступ, сповіщення", "Зображення: до 5 за раз, один сервіс"],
+    free_list: ["Основні сервери: K2S, Pixeldrain («Мої файли»), Gofile, Buzzheavier, Florenfile", "Заливка локальних файлів і тек", "Одна заливка на сервер одночасно", "Пошук, посилання, доступ, сповіщення", "Зображення: усі сервіси, до 5 за раз"],
     pro_note: "Ключ не обмежений у часі. Версії, що вийшли за рік від видачі ключа, працюють зареєстрованими назавжди. Після року нові версії працюватимуть як безкоштовні, доки не продовжиш реєстрацію (5 USDT на рік, той самий ключ). Якщо не оновлюватись, ключ працює безстроково.",
-    pro_list: ["Усе з безкоштовної версії", "FileBoom і TezFiles як основні сервери", "Файлова система Pixeldrain з теками (потрібна підписка Pixeldrain)", "Заливка за посиланням з Gofile, Pixeldrain, Workupload, Buzzheavier, K2S, FileBoom, TezFiles", "Копіювання й переміщення між серверами, клон K2S ↔ FileBoom ↔ TezFiles по хешу", "Кілька заливок на сервер, контроль швидкості й перезапуски", "Автоповтори після обриву зв'язку", "Зображення: без лімітів, цілі теки, кілька сервісів", "Один ключ — 2 ПК"],
+    pro_servers: "Реєстрація FileFerry не дає преміуму на самих серверах (Keep2Share, FileBoom, Pixeldrain тощо): він купується окремо на їхніх сайтах.",
+    pro_list: ["Усе з безкоштовної версії", "FileBoom і TezFiles як основні сервери", "Файлова система Pixeldrain з теками (потрібна підписка Pixeldrain)", "Усі теки твого акаунта Gofile (потрібен Gofile Premium)", "Заливка за посиланням з Gofile, Pixeldrain, Workupload, Buzzheavier, K2S, FileBoom, TezFiles", "Копіювання й переміщення між серверами, клон K2S ↔ FileBoom ↔ TezFiles по хешу", "Кілька заливок на сервер, контроль швидкості й перезапуски", "Автоповтори після обриву зв'язку", "Зображення: скільки завгодно за раз, видалення після заливки", "Один ключ — 2 ПК"],
     buy: "Як купити: у програмі Налаштування → Ліцензія → «Зареєструвати...». Оплата в USDT (ERC20, BEP20, TRC20, Solana, TON), надсилаєш ID транзакції — ключ приходить листом.",
     install_title: "Встановлення",
-    install_list: ["Windows: запусти FileFerry-…-windows-setup.exe. За замовчуванням ставиться лише для тебе (права адміністратора не потрібні).", "Якщо Windows покаже «Windows захистила ваш ПК», натисни «Докладніше» → «Усе одно запустити»: програма поки не підписана платним сертифікатом.", "Без встановлення: розпакуй FileFerry-…-windows.zip у будь-яку теку і запусти FileFerry.exe. Налаштування зберігаються в %APPDATA%\\FileFerry; поклади порожній файл .env поруч із FileFerry.exe — і все лишатиметься в цій теці (портативно, напр. на флешці).", "Linux: розпакуй tar.gz і запусти ./FileFerry. install-desktop.sh додасть програму в меню.", "При першому запуску введи токен API K2S / FileBoom / TezFiles, ключ API Pixeldrain і/або логін FTP Florenfile — посилання «Де взяти ключі й логіни?» підкаже, де їх знайти.", "Про нові версії програма скаже сама."],
+    install_list: ["Windows: запусти FileFerry-…-windows-setup.exe. За замовчуванням ставиться лише для тебе (права адміністратора не потрібні).", "Якщо Windows покаже «Windows захистила ваш ПК», натисни «Докладніше» → «Усе одно запустити»: програма поки не підписана платним сертифікатом.", "Без встановлення: розпакуй FileFerry-…-windows.zip у будь-яку теку і запусти FileFerry.exe. Налаштування зберігаються в %APPDATA%\\FileFerry; поклади порожній файл .env поруч із FileFerry.exe — і все лишатиметься в цій теці (портативно, напр. на флешці).", "Linux: розпакуй tar.gz і запусти ./FileFerry. install-desktop.sh додасть програму в меню.", "При першому запуску введи токен API K2S / FileBoom / TezFiles, ключ API Pixeldrain, token Gofile, Account ID Buzzheavier і/або логін FTP Florenfile — посилання «Де взяти ключі й логіни?» підкаже, де їх знайти.", "Про нові версії програма скаже сама."],
     support: "Питання й звіти про помилки:",
-    footer_note: "Ключі й паролі зберігаються в системному сховищі паролів і надсилаються лише на ті сервери, до яких належать."
+    license: "Ліцензійна угода (англійською)", footer_note: "Ключі й паролі зберігаються в системному сховищі паролів і надсилаються лише на ті сервери, до яких належать."
   }
 };
 const NAMES = { en: "English", de: "Deutsch", uk: "Українська" };  // англійська першою, далі за англійською назвою
 // Останній реліз «про запас»: GitHub API дає лише 60 запитів на годину з однієї IP-адреси.
 // Оновлювати разом із кожним релізом; коли API відповідає, діють його дані.
 let release = {
-  tag_name: "v0.6.0", published_at: "2026-12-21T18:26:09Z",
-  html_url: "https://github.com/Kum-Zero/fileferry/releases/tag/v0.6.0",
+  tag_name: "v0.7.0", published_at: "2027-01-02T16:26:23Z",
+  html_url: "https://github.com/Kum-Zero/fileferry/releases/tag/v0.7.0",
   assets: [
-    { name: "FileFerry-0.6.0-windows-setup.exe",
-      browser_download_url: "https://github.com/Kum-Zero/fileferry/releases/download/v0.6.0/FileFerry-0.6.0-windows-setup.exe",
-      digest: "sha256:99c8bacd7a57919a48fa53cd83c8d5f1c5d5040eec06df7142b204c7140863f2" },
-    { name: "FileFerry-0.6.0-linux.tar.gz",
-      browser_download_url: "https://github.com/Kum-Zero/fileferry/releases/download/v0.6.0/FileFerry-0.6.0-linux.tar.gz" },
+    { name: "FileFerry-0.7.0-windows-setup.exe",
+      browser_download_url: "https://github.com/Kum-Zero/fileferry/releases/download/v0.7.0/FileFerry-0.7.0-windows-setup.exe",
+      digest: "sha256:2f0d24b5d43696bc3f582fe4b760221021180664683df3e1a13704f3292277a5" },
+    { name: "FileFerry-0.7.0-linux.tar.gz",
+      browser_download_url: "https://github.com/Kum-Zero/fileferry/releases/download/v0.7.0/FileFerry-0.7.0-linux.tar.gz" },
   ],
 };
 

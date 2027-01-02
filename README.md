@@ -1,6 +1,8 @@
-# FileFerry — uploader for Keep2Share (K2S), FileBoom, TezFiles, Pixeldrain
+# FileFerry — uploader for Keep2Share (K2S), FileBoom, TezFiles, Gofile, Buzzheavier, Pixeldrain
 
-FileFerry is a desktop uploader and two-pane file manager for file hosts: **Keep2Share (K2S)**, **FileBoom**, **TezFiles**, **Pixeldrain** and **Florenfile**. Windows 10/11 and Linux.
+FileFerry is a desktop uploader and two-pane file manager for file hosts: **Keep2Share (K2S)**, **FileBoom**, **TezFiles**, **Pixeldrain**, **Gofile**, **Buzzheavier** and **Florenfile**. Windows 10/11 and Linux.
+
+**FileFerry is an unofficial client. It is not affiliated with Keep2Share, MoneyPlatform or any other file host.**
 
 **Download and description: https://kum-zero.github.io/fileferry/** · [Manual](https://kum-zero.github.io/fileferry/manual.html) · [Latest release](https://github.com/Kum-Zero/fileferry/releases/latest)
 
@@ -11,7 +13,7 @@ FileFerry is a desktop uploader and two-pane file manager for file hosts: **Keep
 - Copy and move files between servers, clone K2S ↔ FileBoom ↔ TezFiles by hash without re-uploading
 - Two panes like a commander: your PC on one side, your file host account on the other
 - Retries after a lost connection, speed control, instant search, links, access settings
-- Image upload to imagetwist with BBCode
+- Image upload to Pixhost, ImgBB, imagetwist and gifyu: BBCode, direct links, HTML or Markdown
 
 ## Screenshots
 
@@ -25,8 +27,10 @@ FileFerry is a desktop uploader and two-pane file manager for file hosts: **Keep
 
 *Demo files; the registered version is shown.*
 
-More file hosts are planned in the next updates: Gofile, Buzzheavier and other popular servers.
+More popular file hosts are planned in the next updates.
 
 Free version and registered version (10 USDT, one key for 2 PCs). Questions and bug reports: fileferryapp@gmail.com
+
+FileFerry is proprietary software: [license agreement](LICENSE.txt). Licenses of the third-party libraries are in `licenses/THIRD-PARTY.txt` of every build.
 
 This repository holds the releases and the download page.

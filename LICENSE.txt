@@ -1,0 +1,36 @@
+﻿FileFerry License Agreement
+December 22, 2026
+
+FileFerry (the "Program") belongs to its developer, Kum Zero (fileferryapp@gmail.com). By installing or using the Program you accept this agreement. If you do not agree with it, do not install or use the Program.
+
+1. What you may do
+- Use the free version at no charge, on any number of computers, for personal and commercial work.
+- Share the original installation packages published on https://kum-zero.github.io/fileferry/, free of charge and unchanged. Other builds may not be passed on.
+
+2. Registration
+- A registration key turns on the features of the registered version on 2 computers, unless another number was agreed when the key was issued.
+- The key has no time limit, unless it was issued as a temporary one. Versions released within a year of getting the key stay registered forever. Later versions work as the free version until the registration is renewed.
+- The key is only for you: do not publish, sell or give it to others. A key that was published or passed on may be blocked.
+
+3. What is not allowed
+- Selling or renting out the Program.
+- Bypassing the registration check, or distributing modified copies of the Program or key generators.
+- Modifying, decompiling or reverse engineering the Program, except where the law or the licenses of third-party components (section 4) allow it.
+
+4. Third-party components
+The Program includes components by other authors under their own licenses. They are listed in licenses/THIRD-PARTY.txt. Qt and PySide6 are used under the GNU LGPL version 3: you may replace these libraries in the "lib" folder with your own modified versions, and you may reverse engineer the Program to debug such modifications. The same applies to other LGPL components. Nothing in this agreement limits the rights those licenses give you.
+
+5. Your files and accounts
+You are responsible for the files you upload, copy or delete with the Program, and for following the law and the rules of the file hosts. The Program is not an official product of any file host. File hosts may change or limit their services, and some features may stop working because of that.
+
+6. Data
+- Settings, API keys and passwords are kept on your computer (keys and passwords in the system password store, if there is one). They are sent only to the services they belong to.
+- If you entered a registration key, the Program sends the key, a hashed computer ID, the computer name and the Program version to the developer's activation server when it starts. The server also stores the IP address, the country determined from it, and the activation times. This is used to manage keys and registrations. Without a key nothing is sent there.
+- The check for new versions contacts GitHub. You can turn it off in Settings.
+- Error reports are sent only by you, by email.
+
+7. No warranty
+The Program is provided "as is", without warranties of any kind. To the extent permitted by law, the developer is not liable for lost files, blocked accounts, lost income or other damage from using the Program, and total liability is limited to the amount you paid for the registration. Rights that the law gives you and that cannot be limited by an agreement stay in force.
+
+8. Other
+If you break this agreement, your right to use the Program ends. New versions of the Program may come with an updated agreement. If the translations differ, the English text applies.
